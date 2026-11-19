@@ -1,0 +1,47 @@
+name: Deploy QOPP preview
+
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qopp-preview
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check preview files
+        run: python3 .github/scripts/deploy_preview.py --check
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: qopp-staging
+      url: https://test.qopp.ru/preview/
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Upload and verify preview over FTPS
+        env:
+          STAGING_ENABLED: ${{ vars.STAGING_ENABLED }}
+          STAGING_FTPS_USER: ${{ secrets.STAGING_FTPS_USER }}
+          STAGING_FTPS_PASSWORD: ${{ secrets.STAGING_FTPS_PASSWORD }}
+        run: |
+          if [ "$STAGING_ENABLED" != "true" ]; then
+            echo 'Upload is disabled until the test directory and FTPS credentials are ready.'
+            exit 0
+          fi
+          python3 .github/scripts/deploy_preview.py
