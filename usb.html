@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Флеш-накопители. QOPP</title>
-<meta name="description" content="Флеш-накопители QOPP: USB 3.2 с разъёмом USB-A и двусторонние USB 3.2 с Type-C. Гарантия 5 лет.">
+<meta name="description" content="Флеш-накопители QOPP: USB 3.1 с разъёмом USB-A и двусторонние USB 3.2 с Type-C. Гарантия 5 лет.">
 <meta name="theme-color" content="#f6f6f7">
 <meta property="og:title" content="Флеш-накопители. QOPP">
-<meta property="og:description" content="USB 3.2 с разъёмом USB-A и с Type-C: флеш-накопители QOPP">
+<meta property="og:description" content="USB 3.1 с разъёмом USB-A и USB 3.2 с Type-C: флеш-накопители QOPP">
 <meta property="og:url" content="https://qopp.ru/usb.html">
 <link rel="canonical" href="https://qopp.ru/usb.html">
 <meta property="og:image" content="https://qopp.ru/assets/usb-hero.png">
@@ -207,7 +207,7 @@ a.mi{cursor:pointer;text-decoration:none}
   .reveal .side-label.part,.reveal.in .side-label.part{transform:none}
 }
 
-/* ============ hero: полоса во всю ширину, встык с USB 3.2 ============ */
+/* ============ hero: полоса во всю ширину, встык с USB 3.1 ============ */
 .c-hero{
   position:relative;z-index:1;
   padding:84px 0 0;
@@ -548,6 +548,8 @@ html{-webkit-tap-highlight-color:transparent}
    на телефоне места нет, там работает меню; прячутся вместе с логотипом при прокрутке */
 @media (min-width:861px){nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}} /* колонки шапки не растут от длинных крошек, крошки обрезаются многоточием */
 .brand{display:flex;align-items:center;gap:20px;min-width:0;max-width:100%;justify-self:start}
+/* Общий первый пункт каталога выделен на любой странице и ширине экрана. */
+.cat-drop .cd-all,.m-menu .mm-all{font-weight:700}
 .nav-crumbs{display:block;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0;}
 .nav-crumbs>*{display:inline}
 .nav-crumbs span[aria-hidden]{margin:0 7px}
@@ -567,6 +569,9 @@ nav.logo-hide .nav-crumbs{opacity:0;pointer-events:none}
 .agree a:hover{color:#14161c}
 /* --- неактивные «Узнать больше» в каталоге спрятаны, пока у линеек нет своих страниц (решение владельца 05.10.2026) --- */
 .strip-acts .pbtn[aria-disabled="true"]{display:none}
+.strip#all{scroll-margin-top:90px}
+.strip#all .strip-link{text-decoration:none}
+.pbtn.models-link{display:flex;width:fit-content;margin:28px auto 0;min-height:46px;font-size:13px;padding:0 30px;border-radius:13px}
 /* --- логотип в шапке: белый над тёмным, чёрный над светлым, на всех ширинах (01.10.2026) ---
    Основной способ, без скрипта: картинка логотипа прозрачна (остаётся для размера и alt), поверх лежит слой с маской
    по форме логотипа. Слой берёт то, что под ним, обесцвечивает, инвертирует и доводит контраст до предела:
@@ -585,6 +590,15 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   nav.logo-hide .logo{opacity:1}
   nav.logo-hide .logo::after{opacity:0}
 }
+.fx-q{display:none;position:absolute;left:-6px;top:-4px;width:65px;height:66px;pointer-events:none;overflow:visible}
+.fx-q .g{fill:rgba(20,22,28,.1)}
+.fx-q .p{fill:none;stroke:#2c83f5;stroke-width:170}
+.fx-q .tl{fill:#2c83f5;opacity:0}
+.fx-q.full .tl{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .fx-q .p{transition:stroke-dashoffset .15s linear}
+  .fx-q .tl{transition:opacity .5s ease}
+}
 @media (max-width:860px){
   /* --- каталог по макету адаптива: заголовок над фото, фото крупнее, кнопки под фото ---
      Без цветных стыков (замечание владельца 05.10.2026): зоны заголовка и кнопок одного цвета с шапкой каталога,
@@ -596,8 +610,6 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   /* хиро текстовых страниц: меньше пустого места сверху и снизу, кикер крупнее (замечание владельца 07.10.2026) */
   .a-hero,.w-hero{min-height:0;padding-top:104px;padding-bottom:36px}
   .kicker{font-size:13px;letter-spacing:.2em}
-  /* кнопка «наверх»: хвост буквы Q вокруг неё не выходит за край экрана */
-  .to-top{right:26px;bottom:32px}
   /* одна кнопка на полосе каталога (владелец 07.10.2026): если у линейки есть своя страница, остаётся «Узнать больше»,
      иначе «Купить»; кнопка по центру, как в макете адаптива */
   .strip-acts a.pbtn:not(.pbtn-buy)~.pbtn-buy{display:none}
@@ -611,7 +623,8 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip{display:flex;flex-direction:column}
   .strip .strip-title,.strip .strip-cap{position:static;order:-1;transform:none;width:auto;text-align:left;align-items:flex-start;padding:22px 16px 6px}
   /* «Все модели» по центру, как на большом экране (владелец 07.10.2026) */
-  .strip#all .strip-title{text-align:center;align-items:center}
+  .strip#all .strip-title{position:relative;top:auto;text-align:center;align-items:center}
+  .strip#all.mdark .strip-title{color:var(--mobile-title,#f2f0ea)}
   .strip .strip-title{font-size:20px}
   .strip .st-rushp{justify-content:flex-start;text-align:left} /* подпись RUSH+ слева, как у остальных (встреча 21.10.2026) */
   .strip .et,.strip .cap-big .et{height:20px;margin:0}
@@ -657,20 +670,71 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip-acts .pbtn svg{width:14px;height:12px}
   .strip-acts .pbtn[aria-disabled="true"]{opacity:.5}
 }
-/* --- мобильное меню: «Оперативная память» это ссылка на свою страницу, стрелка рядом раскрывает подпункты (с 07.10.2026; с 05.10 раскрывалась вся строка) --- */
-.mm-row{display:flex;align-items:stretch}
-.mm-row .mm-si{flex:1 1 auto;border-top:1px solid rgba(20,22,28,.05)}
-.mm-more{flex:none;width:52px;min-height:44px;padding:0;border:0;border-top:1px solid rgba(20,22,28,.05);background:none;cursor:pointer;color:#3c4046;display:flex;align-items:center;justify-content:center}
-.mm-more::after{content:"›";font-size:22px;line-height:1;opacity:.7;transition:transform .25s ease}
-.mm-more.open::after{transform:rotate(90deg)}
-.mm-sub2 .mm-si2{padding-left:58px}
-/* подсветка пункта меню чёрным овалом той же формы, что окантовка, текст в нём белый (владелец, 09.10.2026):
-   на десктопе при наведении, фокусе и на текущей странице, сама окантовка не меняется;
-   в мобильном меню так же выделяется нажатый и текущий пункт */
+/* Мобильная шапка: три контрастные линии без плашки (владелец, 14.12.2026). */
+nav .menu-btn{position:relative;width:44px;height:44px;min-height:44px;padding:0;gap:0;flex:none;
+  border:0;border-radius:0;background:transparent;color:#14161c;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav.on-dark .menu-btn,body:has(.stage) nav:not(.light) .menu-btn{color:#fff}
+nav.light .menu-btn{color:#14161c}
+nav .menu-line{position:absolute;left:8px;right:8px;height:2px;border-radius:1px;background:currentColor;pointer-events:none;
+  transition:transform .22s ease,opacity .18s ease}
+nav .menu-line:nth-child(1){top:13px}
+nav .menu-line:nth-child(2){top:21px}
+nav .menu-line:nth-child(3){top:29px}
+nav .menu-btn.x .menu-line:nth-child(1){transform:translateY(8px) rotate(45deg)}
+nav .menu-btn.x .menu-line:nth-child(2){opacity:0}
+nav .menu-btn.x .menu-line:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Как у логотипа: каждая линия инвертирует и усиливает контраст фона непосредственно под ней. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav .menu-line{background:transparent;-webkit-backdrop-filter:blur(4px) grayscale(1) invert(1) contrast(100);backdrop-filter:blur(4px) grayscale(1) invert(1) contrast(100)}
+}
+/* На планшетах без наведения настольные выпадающие списки недоступны. */
+@media (max-width:860px),(hover:none){
+  /* Хвост Q выступает на 4 px вправо и на 6 px вниз. При скрытии панели
+     браузера safe-area может быть нулевой даже у скруглённого экрана. */
+  .to-top{
+    width:40px;height:40px;padding:0;border:0;overflow:visible;
+    right:calc(24px + env(safe-area-inset-right,0px));
+    bottom:max(38px,calc(18px + env(safe-area-inset-bottom,0px)));
+  }
+  .to-top::after{content:"";position:absolute;inset:-4px}
+  .to-top .fx-q{display:block;width:46px;height:47px;left:-2px;top:-1px}
+  .to-top .fx-q-face{clip-path:url(#fx-q-light)}
+  .to-top svg:first-child{width:20px;height:20px;transform:translateY(-1.5px)}
+  nav .menu-pill,.nav-crumbs{display:none}
+  nav .menu-btn,#m-menu{display:flex}
+}
+/* Размеры и полупрозрачная подложка прежнего меню, без овальных обводок. */
+#m-menu{--mobile-menu-top:76px;top:var(--mobile-menu-top);max-height:calc(100vh - var(--mobile-menu-top) - 16px);
+  max-height:calc(100dvh - var(--mobile-menu-top) - 16px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+  padding:6px 0;border:0;border-radius:24px;background:rgba(255,255,255,.86);color:#14161c;
+  box-shadow:0 14px 44px rgba(20,22,28,.23);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);visibility:hidden}
+#m-menu.open{visibility:visible}
+#m-menu :is(.mi,.mm-si,.mm-more,.mm-sub,.mm-sub2,.mm-row){border:0;border-radius:0;background:none;box-shadow:none}
+#m-menu :is(.mi,.mm-si,.mm-more)::before,#m-menu :is(.mi,.mm-si,.mm-more)::after{content:none;display:none}
+#m-menu .mi{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;
+  margin:0;padding:18px 24px;font-family:inherit;font-size:18px;font-weight:500;line-height:1.5;letter-spacing:0;text-align:left;text-decoration:none;color:#14161c;cursor:pointer}
+#m-menu .mm-si{display:flex;align-items:center;min-height:54px;padding:14px 16px 14px clamp(24px,9vw,40px);font-size:16.5px;font-weight:500;line-height:1.45;color:#34383e;text-decoration:none}
+#m-menu .mm-sub{background:rgba(246,246,247,.92)}
+#m-menu .mm-sub2{background:rgba(20,22,28,.035)}
+#m-menu .mm-row{display:flex;align-items:stretch}
+#m-menu .mm-row .mm-si{flex:1;min-width:0}
+#m-menu .mm-more{flex:none;display:flex;align-items:center;justify-content:center;width:64px;min-height:54px;padding:0;color:#3c4046;cursor:pointer}
+#m-menu .mm-si2{padding-left:clamp(38px,14vw,58px);font-size:16px}
+#m-menu .mm-chevron{flex:none;transform:rotate(-90deg);transition:transform .22s ease}
+#m-menu [aria-expanded="true"]>.mm-chevron{transform:none}
+#m-menu :is(a,button):active{background:rgba(20,22,28,.06)}
+#m-menu [aria-current="page"]{font-weight:600;color:#14161c}
+#m-menu .mm-all{font-weight:700}
+#m-menu :is(a,button):focus-visible{outline:2px solid #14161c;outline-offset:-3px;border-radius:0}
+@media(prefers-reduced-motion:reduce){nav .menu-line,#m-menu,#m-menu .mm-chevron{transition:none}}
+@media(forced-colors:active){nav .menu-line{background:ButtonText;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Настольное меню сохраняет овальную подсветку при наведении, фокусе и на текущей странице. */
+.menu-pill button.mi{font-family:inherit;line-height:inherit;border:0;background:transparent;cursor:pointer}
+.cat-drop{visibility:hidden;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}
+.cat-drop.open{visibility:visible}
+.cat-drop .cd-item:focus-visible+.cd-sub,.cat-drop .cd-sub:focus-within{max-height:140px}
 .menu-pill .mi:hover,.menu-pill .mi:focus-visible,.menu-pill .mi.active{background:#14161c;color:#fff}
-/* в мобильном меню пункты не подсвечиваются вовсе, панель единым слоем (владелец, 21.10.2026: подсветка выглядела как
-   случайное выделение «Контактов»); панель полупрозрачная с размытием, а не глухая белая */
-.m-menu{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
 /* кнопка «Купить» голубая на всех страницах (одно правило вместо копий на страницах каталога; владелец, 09.10 и 21.10.2026) */
 .pbtn-buy{
   color:#14161c;
@@ -684,7 +748,7 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
     inset 0 0 26px rgba(255,255,255,.1),
     0 10px 26px rgba(44,131,245,.3);
 }
-.pbtn-buy:hover{
+.pbtn-buy:is(:hover,.is-buy-active){
   border-color:rgba(226,238,255,.85);
   background:
     linear-gradient(168deg,rgba(110,175,255,.96),rgba(60,142,250,.98) 64%),
@@ -695,12 +759,12 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
     inset 0 0 30px rgba(255,255,255,.14),
     0 16px 36px rgba(44,131,245,.42);
 }
+/* Только повторный выбор прерывает предыдущий проход блика. */
+.pbtn-buy.is-buy-pending::before{transition:none}
 @media (max-width:1024px){
   /* --- шапка --- */
   .menu-pill .mi{display:inline-flex;align-items:center;min-height:44px}
   nav .logo{display:flex;align-items:center;min-height:44px}
-  /* кнопка «Меню» меньше и ближе по высоте к логотипу, без большого белого ореола (владелец, 21.10.2026) */
-  .menu-btn{min-height:40px;padding:0 16px;font-size:14px;gap:6px;box-shadow:0 3px 12px rgba(0,0,0,.22)}
   /* --- подвал --- */
   .coop-form input:not([type=checkbox]){font-size:16px;min-height:48px;padding:12px 14px;max-width:none}
   .foot-btn{font-size:16px;min-height:48px;max-width:none}
@@ -739,12 +803,97 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
 }
 </style>
 <script>
-/* мобильное меню: вложенный пункт (.mm-more) раскрывает список под собой */
-document.addEventListener('click',function(e){
-  var t=e.target.closest&&e.target.closest('.mm-more');if(!t)return;
-  var row=t.closest('.mm-row')||t,s=row.nextElementSibling,open=s.hidden;s.hidden=!open;t.classList.toggle('open',open);t.setAttribute('aria-expanded',open);
-});
-
+/* При выборе варианта временно включаем обычное состояние наведения.
+   Если «Где купить» ниже экрана, ждём появления кнопки в кадре. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar=document.querySelector('#pbar .pbtn-buy');
+  if(!bar&&!document.getElementById('store-grid'))return;
+  const touch=matchMedia('(hover:none),(max-width:700px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)');
+  const timers=new WeakMap();
+  function reset(button){
+    clearTimeout(timers.get(button));
+    button.classList.remove('is-buy-active');
+  }
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.intersectionRatio<.7)continue;
+      const button=entry.target;
+      reveal.unobserve(button);
+      button.classList.remove('is-buy-pending');
+      if(!touch.matches||reduced.matches)continue;
+      button.classList.add('is-buy-active');
+      // Через 330 мс полоса уже за правым краем. Снимаем наведение сразу,
+      // чтобы обратный проход начался до замедления за пределами кнопки.
+      timers.set(button,setTimeout(()=>reset(button),330));
+    }
+  },{threshold:.7});
+  function highlight(option){
+    if(!touch.matches||reduced.matches)return;
+    const button=option.closest('.store-card')?.querySelector('.store-buy')||bar;
+    if(!button)return;
+    reveal.unobserve(button);
+    reset(button);
+    button.classList.add('is-buy-pending');
+    reveal.observe(button);
+  }
+  document.addEventListener('click',event=>{
+    const option=event.target.closest('button:is([data-store-option],.nvme-opt,.opt):enabled');
+    if(option)highlight(option);
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.matches('[data-store-select]'))highlight(event.target);
+  });
+  function stop(){
+    reveal.disconnect();
+    document.querySelectorAll('.is-buy-active,.is-buy-pending').forEach(button=>{
+      button.classList.remove('is-buy-pending');
+      reset(button);
+    });
+  }
+  touch.addEventListener('change',stop);
+  reduced.addEventListener('change',stop);
+},{once:true});
+/* Общее состояние и доступность, в том числе для страниц со своими обработчиками меню. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const button=document.querySelector('.menu-btn'),menu=document.getElementById('m-menu');
+  if(!button||!menu)return;
+  const setAttr=(element,name,value)=>{if(element.getAttribute(name)!==value)element.setAttribute(name,value)};
+  function sync(){
+    const open=menu.classList.contains('open');
+    menu.inert=!open;setAttr(menu,'aria-hidden',String(!open));
+    setAttr(button,'aria-expanded',String(open));setAttr(button,'aria-label',open?'Закрыть меню':'Открыть меню');
+    if(button.classList.contains('x')!==open)button.classList.toggle('x',open);
+    menu.querySelectorAll('button[aria-controls]').forEach(control=>{
+      const sub=document.getElementById(control.getAttribute('aria-controls'));
+      if(sub)setAttr(control,'aria-expanded',String(!sub.hidden));
+    });
+    if(open){
+      const nav=button.closest('nav');
+      menu.style.setProperty('--mobile-menu-top',Math.max(8,Math.round(nav.getBoundingClientRect().bottom+8))+'px');
+    }
+  }
+  function close(focus=false){
+    menu.classList.remove('open');sync();
+    if(focus)button.focus({preventScroll:true});
+  }
+  new MutationObserver(sync).observe(menu,{attributes:true,subtree:true,attributeFilter:['class','hidden']});
+  document.addEventListener('click',event=>{
+    const more=event.target.closest('.mm-more');
+    if(more&&menu.contains(more)){
+      const sub=document.getElementById(more.getAttribute('aria-controls'));
+      sub.hidden=!sub.hidden;more.classList.toggle('open',!sub.hidden);sync();
+    }else if(menu.classList.contains('open')&&!menu.contains(event.target)&&!button.contains(event.target))close();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.classList.contains('open')){event.preventDefault();close(true)}
+  });
+  document.addEventListener('focusin',event=>{
+    if(menu.classList.contains('open')&&!menu.contains(event.target)&&!button.contains(event.target))close();
+  });
+  addEventListener('resize',()=>{if(!button.getClientRects().length)close();else sync()});
+  sync();
+},{once:true});
 </script>
 <link rel="expect" href="#top" blocking="render">
 <style id="motion">
@@ -907,16 +1056,18 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <img src="assets/logo.png" alt="QOPP. На главную" width="384" height="152">
   </a><p class="nav-crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Флешки</span></p></div>
   <div class="menu-pill">
-    <a class="mi active" id="mi-catalog">Каталог</a>
+    <a class="mi active" id="mi-catalog" href="catalog.html" aria-controls="cat-drop" aria-expanded="false">Каталог</a>
     <a class="mi" href="warranty.html">Гарантия</a>
-    <a class="mi" id="mi-contacts">Контакты</a>
+    <button class="mi" type="button" id="mi-contacts" aria-controls="contact-drop" aria-expanded="false">Контакты</button>
     <a class="mi" href="about.html">О компании</a>
   </div>
-  <button class="menu-btn" aria-expanded="false" aria-controls="m-menu">Меню
-    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="m-menu">
+    <span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span>
   </button>
 </nav>
+
 <div class="cat-drop" id="cat-drop" aria-label="Категории каталога">
+  <a class="cd-item cd-all" href="catalog.html">Все Товары</a>
   <a class="cd-item" href="ssd.html">Внутренние SSD</a>
   <a class="cd-item" href="ram.html">Оперативная память</a>
   <div class="cd-sub">
@@ -925,7 +1076,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   </div>
   <a class="cd-item" href="microsd.html">Карты памяти</a>
   <a class="cd-item current" href="usb.html" aria-current="page">Флеш-накопители</a>
-  <a class="cd-item" href="notebooks.html">Ноутбуки</a>
+  <a class="cd-item" href="qbook-product.html">Ноутбуки</a>
 </div>
 <div class="cat-drop" id="contact-drop" aria-label="Контакты">
   <a class="cd-item" href="support.html">Поддержка</a>
@@ -934,27 +1085,45 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 </div>
 <button class="to-top" id="to-top" aria-label="Наверх">
   <svg width="20" height="20" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M11 26V8m0 0 7 7m-7-7-7 7" stroke="#b8863b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="fx-q" viewBox="0 0 804 816" aria-hidden="true">
+    <defs>
+      <path id="fx-q-shape" d="M536 697Q466 724 383 724Q274 724 186.5 677Q99 630 49.5 547.5Q0 465 0 362Q0 259 49.5 176.5Q99 94 186.5 47Q274 0 383 0Q492 0 579 47Q666 94 716 176.5Q766 259 766 362Q766 465 716 547Q704 567 690 585L804 816ZM602 362Q602 297 573.5 246Q545 195 495 166.5Q445 138 383 138Q321 138 271 166.5Q221 195 192.5 246Q164 297 164 362Q164 427 192.5 478Q221 529 271 557.5Q321 586 383 586Q445 586 495 557.5Q545 529 573.5 478Q602 427 602 362Z"/>
+      <clipPath id="fxc"><use href="#fx-q-shape"/></clipPath>
+      <clipPath id="fxr"><ellipse cx="383" cy="362" rx="383" ry="362"/></clipPath>
+      <!-- Просвет более лёгкого начертания Q. Внешний контур и ход индикатора общие. -->
+      <clipPath id="fx-q-light"><path clip-rule="evenodd" d="M-1 -1H805V817H-1ZM383 634Q443 634 494 614Q544 594 582 557Q619 520 640 470Q661 421 661 362Q661 303 640 254Q619 205 582 168Q544 131 494 111Q443 91 383 91Q323 91 272 111Q221 131 183 168Q146 205 125 254Q104 303 104 362Q104 421 125 470Q146 520 183 557Q221 594 272 614Q323 634 383 634Z"/></clipPath>
+      <mask id="fxm"><rect width="804" height="816" fill="#fff"/><ellipse cx="383" cy="362" rx="386" ry="365" fill="#000"/></mask>
+    </defs>
+    <g class="fx-q-face">
+      <use class="g" href="#fx-q-shape"/>
+      <g clip-path="url(#fxc)"><g clip-path="url(#fxr)">
+        <ellipse class="p" cx="383" cy="362" rx="301" ry="293" pathLength="1000" transform="rotate(-90 383 362)" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      </g></g>
+      <use class="tl" href="#fx-q-shape" mask="url(#fxm)"/>
+    </g>
+  </svg>
 </button>
-<div class="m-menu" id="m-menu">
-  <a class="mi" id="mm-catalog">Каталог</a>
-  <div class="mm-sub" hidden>
+<div class="m-menu" id="m-menu" role="navigation" aria-label="Мобильная навигация" aria-hidden="true" inert>
+  <button class="mi mm-toggle" id="mm-catalog" type="button" aria-expanded="false" aria-controls="mm-catalog-sub">Каталог<svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="mm-sub" id="mm-catalog-sub" hidden>
+    <a class="mm-si mm-all" href="catalog.html">Все Товары</a>
     <a class="mm-si" href="ssd.html">Внутренние SSD</a>
     <!-- «Оперативная память» снова ссылка на свою страницу (владелец 07.10.2026: с телефона на неё было не попасть), подпункты раскрывает стрелка рядом -->
     <div class="mm-row">
       <a class="mm-si" href="ram.html">Оперативная память</a>
-      <button class="mm-more" type="button" aria-expanded="false" aria-label="Подпункты раздела «Оперативная память»"></button>
+      <button class="mm-more" type="button" aria-expanded="false" aria-controls="mm-ram-sub" aria-label="Подпункты раздела «Оперативная память»"><svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <div class="mm-sub2" hidden>
+    <div class="mm-sub2" id="mm-ram-sub" hidden>
       <a class="mm-si mm-si2" href="udimm.html">Для персонального компьютера</a>
       <a class="mm-si mm-si2" href="sodimm.html">Для ноутбука</a>
     </div>
     <a class="mm-si" href="microsd.html">Карты памяти</a>
     <a class="mm-si" href="usb.html" aria-current="page">Флеш-накопители</a>
-    <a class="mm-si" href="notebooks.html">Ноутбуки</a>
+    <a class="mm-si" href="qbook-product.html">Ноутбуки</a>
   </div>
   <a class="mi" href="warranty.html">Гарантия</a>
-  <a class="mi" id="mm-contacts">Контакты</a>
-  <div class="mm-sub" hidden>
+  <button class="mi mm-toggle" id="mm-contacts" type="button" aria-expanded="false" aria-controls="mm-contacts-sub">Контакты<svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="mm-sub" id="mm-contacts-sub" hidden>
     <a class="mm-si" href="support.html">Поддержка</a>
     <a class="mm-si" href="partners.html">Сотрудничество</a>
     <a class="mm-si" href="faq.html">Вопросы и ответы</a>
@@ -972,18 +1141,18 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <main id="main" tabindex="-1">
   <div class="strips">
 
-    <!-- USB 3.2: флешка с кольцом, разъём USB-A -->
+    <!-- USB 3.1: флешка с кольцом, разъём USB-A -->
     <section class="strip reveal" id="usb31">
-      <h2 class="sr">USB 3.2: флеш-накопители с разъёмом USB-A</h2>
+      <h2 class="sr">USB 3.1: флеш-накопители с разъёмом USB-A</h2>
       <span class="strip-link part">
         <picture><source srcset="assets/usb-31.webp" type="image/webp"><img src="assets/usb-31.jpg" alt="Металлический флеш-накопитель QOPP с кольцом рядом с портами ноутбука" width="2400" height="655" decoding="async"></picture>
       </span>
-      <span class="strip-title st-u1 et-title" aria-hidden="true"><svg class="et" viewBox="-90 -20 9425 1040" role="img" aria-label="USB 3.2" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path transform="translate(0 0)" d="M1469.4 563.5Q1388.6 1016.4 766.8 1016.4Q445.4 1016.4 296.7 926.8Q148 837.1 148 657.7Q148 612.9 157 563.5L257.1 0H566.5L464.9 563.5Q460.4 594.9 460.4 618.8Q460.4 657.7 476.8 684.6Q493.3 711.5 533.6 728Q574 744.4 641.3 751.9Q708.5 759.3 811.7 759.3Q901.3 759.3 963.4 748.9Q1025.4 738.4 1065.8 714.5Q1106.1 690.6 1127.8 653.2Q1149.5 615.8 1158.4 563.5L1258.6 0H1569.5ZM2783.7 399.1Q2946.7 399.1 3031.1 456.7Q3115.6 514.2 3115.6 626.3Q3115.6 707 3088.7 775.8Q3061.8 844.5 3002.7 894.6Q2943.7 944.7 2850.3 972.3Q2756.8 1000 2623.8 1000H1692.6L1936.2 742.9H2694.1Q2756.8 742.9 2785.2 722Q2813.6 701 2813.6 657.7Q2813.6 597.9 2719.5 597.9H2173.9Q2003.5 597.9 1924.2 532.1Q1845 466.4 1845 357.2Q1845 281 1871.9 216Q1898.8 151 1957.9 102.4Q2016.9 53.8 2109.6 26.9Q2202.3 0 2333.8 0H3202.3L2957.1 260.1H2263.6Q2200.8 260.1 2172.4 278.8Q2144 297.5 2144 342.3Q2144 399.1 2239.6 399.1ZM4591.4 485.8Q4645.2 502.2 4680.3 548.6Q4715.5 594.9 4715.5 668.2Q4715.5 729.4 4696.8 788.5Q4678.1 847.5 4626.5 894.6Q4574.9 941.7 4485.3 970.9Q4395.6 1000 4252.1 1000H3373.2L3480.8 391.6H4365.7Q4404.5 391.6 4434.4 374.4Q4464.3 357.2 4464.3 312.4Q4464.3 282.5 4441.2 271.3Q4418 260.1 4388.1 260.1H3503.2L3760.3 0H4422.5Q4585.4 0 4677.3 59Q4769.3 118.1 4769.3 234.7Q4769.3 288.5 4753.6 330.3Q4737.9 372.2 4712.5 403.6Q4687.1 435 4655.7 455.2Q4624.3 475.3 4591.4 485.8ZM3752.8 605.4 3728.9 742.9H4298.4Q4355.2 742.9 4382.1 722Q4409 701 4409 662.2Q4409 605.4 4322.3 605.4ZM5913.7 742.9H6598.3Q6655.1 742.9 6682 722Q6708.9 701 6708.9 662.2Q6708.9 605.4 6622.2 605.4H6022.8L6221.6 391.6H6665.6Q6704.5 391.6 6734.4 374.4Q6764.2 357.2 6764.2 312.4Q6764.2 282.5 6741.1 271.3Q6717.9 260.1 6688 260.1H5850.9L6096.1 0H6722.4Q6885.3 0 6977.3 59Q7069.2 118.1 7069.2 234.7Q7069.2 288.5 7053.5 330.3Q7037.8 372.2 7012.4 403.6Q6987 435 6955.6 455.2Q6924.2 475.3 6891.3 485.8Q6945.1 502.2 6980.2 548.6Q7015.4 594.9 7015.4 668.2Q7015.4 729.4 6996.7 788.5Q6978 847.5 6926.4 894.6Q6874.9 941.7 6785.2 970.9Q6695.5 1000 6552 1000H5671.6ZM7284.9 895.4Q7284.9 856.5 7301.3 825.1Q7317.8 793.7 7344.7 772Q7371.6 750.4 7406.7 738.4Q7441.9 726.5 7480.7 726.5Q7543.5 726.5 7585.4 759.3Q7627.2 792.2 7627.2 850.5Q7627.2 889.4 7610.8 920.8Q7594.3 952.2 7567.4 973.1Q7540.5 994 7504.6 1005.2Q7468.8 1016.4 7429.9 1016.4Q7367.1 1016.4 7326 984.3Q7284.9 952.2 7284.9 895.4ZM8336.2 0H8922.2Q9122.5 0 9212.1 70.3Q9301.8 140.5 9301.8 258.6Q9301.8 333.3 9275.7 395.4Q9249.5 457.4 9196.4 502.2Q9143.4 547.1 9061.9 572.5Q8980.5 597.9 8869.8 597.9H8394.5Q8340.7 597.9 8311.5 614.3Q8282.4 630.8 8276.4 669.7L8263 742.9H9228.6L8983.4 1000H7919.2L7977.5 672.6Q8002.9 535.1 8109 467.1Q8215.1 399.1 8400.5 399.1H8875.8Q8938.6 399.1 8967 380.4Q8995.4 361.7 8995.4 316.9Q8995.4 285.5 8971.5 272.8Q8947.6 260.1 8899.7 260.1H8091.1Z"/></svg></span>
+      <span class="strip-title st-u1 et-title" aria-hidden="true"><svg class="et" viewBox="-90 -20 9425 1040" role="img" aria-label="USB 3.1" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path transform="translate(0 0)" d="M1469.4 563.5Q1388.6 1016.4 766.8 1016.4Q445.4 1016.4 296.7 926.8Q148 837.1 148 657.7Q148 612.9 157 563.5L257.1 0H566.5L464.9 563.5Q460.4 594.9 460.4 618.8Q460.4 657.7 476.8 684.6Q493.3 711.5 533.6 728Q574 744.4 641.3 751.9Q708.5 759.3 811.7 759.3Q901.3 759.3 963.4 748.9Q1025.4 738.4 1065.8 714.5Q1106.1 690.6 1127.8 653.2Q1149.5 615.8 1158.4 563.5L1258.6 0H1569.5ZM2905.6 399.1Q3068.5 399.1 3152.9 456.7Q3237.4 514.2 3237.4 626.3Q3237.4 707 3210.5 775.8Q3183.6 844.5 3124.5 894.6Q3065.5 944.7 2972.1 972.3Q2878.7 1000 2745.6 1000H1814.4L2058 742.9H2815.9Q2878.7 742.9 2907.1 722Q2935.5 701 2935.5 657.7Q2935.5 597.9 2841.3 597.9H2295.7Q2125.3 597.9 2046.1 532.1Q1966.8 466.4 1966.8 357.2Q1966.8 281 1993.8 216Q2020.7 151 2079.7 102.4Q2138.7 53.8 2231.4 26.9Q2324.1 0 2455.6 0H3324.1L3079 260.1H2385.4Q2322.6 260.1 2294.2 278.8Q2265.8 297.5 2265.8 342.3Q2265.8 399.1 2361.5 399.1ZM4835 485.8Q4888.9 502.2 4924 548.6Q4959.1 594.9 4959.1 668.2Q4959.1 729.4 4940.4 788.5Q4921.7 847.5 4870.2 894.6Q4818.6 941.7 4728.9 970.9Q4639.2 1000 4495.7 1000H3616.8L3724.4 391.6H4609.3Q4648.2 391.6 4678.1 374.4Q4708 357.2 4708 312.4Q4708 282.5 4684.8 271.3Q4661.6 260.1 4631.8 260.1H3746.8L4003.9 0H4666.1Q4829.1 0 4921 59Q5012.9 118.1 5012.9 234.7Q5012.9 288.5 4997.2 330.3Q4981.5 372.2 4956.1 403.6Q4930.7 435 4899.3 455.2Q4867.9 475.3 4835 485.8ZM3996.5 605.4 3972.6 742.9H4542.1Q4598.9 742.9 4625.8 722Q4652.7 701 4652.7 662.2Q4652.7 605.4 4566 605.4ZM6401 742.9H7085.6Q7142.4 742.9 7169.3 722Q7196.2 701 7196.2 662.2Q7196.2 605.4 7109.5 605.4H6510.1L6708.9 391.6H7152.9Q7191.8 391.6 7221.6 374.4Q7251.5 357.2 7251.5 312.4Q7251.5 282.5 7228.4 271.3Q7205.2 260.1 7175.3 260.1H6338.2L6583.4 0H7209.7Q7372.6 0 7464.5 59Q7556.5 118.1 7556.5 234.7Q7556.5 288.5 7540.8 330.3Q7525.1 372.2 7499.7 403.6Q7474.3 435 7442.9 455.2Q7411.5 475.3 7378.6 485.8Q7432.4 502.2 7467.5 548.6Q7502.7 594.9 7502.7 668.2Q7502.7 729.4 7484 788.5Q7465.3 847.5 7413.7 894.6Q7362.2 941.7 7272.5 970.9Q7182.8 1000 7039.3 1000H6158.9ZM7894 895.4Q7894 856.5 7910.5 825.1Q7926.9 793.7 7953.8 772Q7980.7 750.4 8015.8 738.4Q8051 726.5 8089.8 726.5Q8152.6 726.5 8194.5 759.3Q8236.3 792.2 8236.3 850.5Q8236.3 889.4 8219.9 920.8Q8203.4 952.2 8176.5 973.1Q8149.6 994 8113.8 1005.2Q8077.9 1016.4 8039 1016.4Q7976.2 1016.4 7935.1 984.3Q7894 952.2 7894 895.4ZM8961 0H9327.2L9149.4 1000H8839.9L8970 260.1H8726.3Z"/></svg></span>
       <div class="strip-acts part">
         <span class="pbtn" aria-disabled="true">Узнать больше
           <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <a class="pbtn pbtn-buy" href="buy.html">Купить</a>
+        <a class="pbtn pbtn-buy" href="usb-product.html?model=q120fl">Купить</a>
       </div>
     </section>
 
@@ -998,7 +1167,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
         <span class="pbtn" aria-disabled="true">Узнать больше
           <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <a class="pbtn pbtn-buy" href="buy.html">Купить</a>
+        <a class="pbtn pbtn-buy" href="usb-product.html?model=q140fl">Купить</a>
       </div>
     </section>
 
@@ -1023,15 +1192,12 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <!-- все модели -->
     <section class="strip reveal mimg mdark" id="all" style="--mb:#161616">
       <h2 class="sr">Все модели флеш-накопителей</h2>
-      <span class="strip-link part">
+      <a class="strip-link part" href="catalog.html?category=usb#store-title" aria-label="Все модели флеш-накопителей">
+        <div class="strip-title st-all" aria-hidden="true">Все модели</div>
         <picture><source media="(max-width:860px)" srcset="assets/m-usb-all.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/m-usb-all.jpg"><source srcset="assets/usb-all.webp" type="image/webp"><img src="assets/usb-all.jpg" alt="Линейка флеш-накопителей QOPP" width="2400" height="655" loading="lazy" decoding="async"></picture>
-      </span>
-      <span class="strip-title st-all" aria-hidden="true">Все модели</span>
+      </a>
       <div class="strip-acts part">
-        <span class="pbtn" aria-disabled="true">Узнать больше
-          <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <a class="pbtn pbtn-buy" href="buy.html">Купить</a>
+        <a class="pbtn pbtn-buy" href="catalog.html?category=usb#store-title">В каталог</a>
       </div>
     </section>
 
@@ -1047,7 +1213,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <a class="fl" href="ram.html">Оперативная память</a>
       <a class="fl" href="microsd.html">Карты памяти</a>
       <a class="fl current" href="usb.html" aria-current="page">Флеш-накопители</a>
-      <a class="fl" href="notebooks.html">Ноутбуки</a>
+      <a class="fl" href="qbook-product.html">Ноутбуки</a>
     </div>
     <div class="foot-col">
       <h3>Покупателю</h3>
@@ -1192,21 +1358,53 @@ if(menuBtn&&mmenu){
   },{passive:true});
 }
 
-/* каталог: наведение на десктопе, гармошка на мобайле */
-function hoverDrop(tid,did){
-  const t=document.getElementById(tid),d=document.getElementById(did);
-  if(!t||!d||!matchMedia('(min-width:721px) and (hover:hover)').matches)return;
-  let closeT=null;
-  const open=()=>{clearTimeout(closeT);d.classList.add('open')};
-  const close=()=>{closeT=setTimeout(()=>d.classList.remove('open'),160)};
-  t.addEventListener('mouseenter',open);
-  t.addEventListener('mouseleave',close);
-  d.addEventListener('mouseenter',open);
-  d.addEventListener('mouseleave',close);
-  addEventListener('scroll',()=>{if(d.classList.contains('open'))close()},{passive:true});
-}
-hoverDrop('mi-catalog','cat-drop');
-hoverDrop('mi-contacts','contact-drop');
+/* Общие списки для мыши и клавиатуры. Enter на «Каталог» остаётся прямым переходом. */
+(()=>{
+  const desktop=matchMedia('(min-width:861px) and (hover:hover)');
+  let active, timer;
+  function close(){
+    clearTimeout(timer);
+    if(!active)return;
+    active.panel.classList.remove('open');
+    active.trigger.setAttribute('aria-expanded','false');
+    active=null;
+  }
+  function outside(e){
+    if(active&&!active.trigger.contains(e.target)&&!active.panel.contains(e.target))close();
+  }
+  for(const trigger of document.querySelectorAll('.menu-pill [aria-controls]')){
+    const panel=document.getElementById(trigger.getAttribute('aria-controls'));
+    function open(focus=false){
+      if(!desktop.matches)return;
+      clearTimeout(timer);
+      if(active?.panel!==panel){
+        close();
+        active={trigger,panel};
+        trigger.setAttribute('aria-expanded','true');
+        panel.classList.add('open');
+        panel.scrollTop=0;
+      }
+      if(focus)panel.querySelector('a').focus({preventScroll:true});
+    }
+    for(const node of [trigger,panel]){
+      node.addEventListener('mouseenter',()=>open());
+      node.addEventListener('mouseleave',()=>{
+        if(active?.panel===panel&&!panel.contains(document.activeElement))timer=setTimeout(close,180);
+      });
+    }
+    trigger.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'){e.preventDefault();open(true)}
+    });
+    if(trigger.tagName==='BUTTON')trigger.addEventListener('click',e=>open(e.detail===0));
+  }
+  document.addEventListener('focusin',outside);
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&active){active.trigger.focus({preventScroll:true});close()}
+  });
+  desktop.addEventListener('change',close);
+  addEventListener('scroll',close,{passive:true});
+})();
 function subToggle(tid){
   const t=document.getElementById(tid);
   if(!t)return;
@@ -1219,15 +1417,35 @@ function subToggle(tid){
 subToggle('mm-catalog');
 subToggle('mm-contacts');
 
-/* наверх */
-const toTop=document.getElementById('to-top');
-addEventListener('scroll',()=>{
-  const s=scrollY>innerHeight*1.2;
-  if(s!==toTop.classList.contains('show'))toTop.classList.toggle('show',s);
-},{passive:true});
-toTop.addEventListener('click',()=>{
-  scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});
-});
+/* Видимость и заполнение Q зависят и от прокрутки, и от высоты окна. */
+(()=>{
+  const button=document.getElementById('to-top');
+  const ring=button.querySelector('.fx-q'),progress=ring.querySelector('.p');
+  const mobile=matchMedia('(max-width:860px),(hover:none)');
+  const product=!!document.querySelector('#store-grid,#pbar');
+  let pending=false;
+  function paint(){
+    pending=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const read=max>0?Math.max(0,Math.min(1,scrollY/max)):0;
+    const threshold=mobile.matches||product
+      ?Math.min(innerHeight*1.2,Math.max(160,max*.35))
+      :innerHeight*1.2;
+    button.classList.toggle('show',scrollY>threshold);
+    progress.setAttribute('stroke-dashoffset',(1000*(1-read)).toFixed(1));
+    ring.classList.toggle('full',read>.985);
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+  schedule();
+  button.addEventListener('click',()=>{
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+})();
 
 /* ============ fits: что поместится (с 01.10.2026, до 07.10.2026 блок назывался «Сколько влезет») ============
    Блок #fits на страницах карт памяти и флешек: ползунок объёма, цифры пересчитываются на лету.

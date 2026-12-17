@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<!-- Ошибочный адрес может быть вложенным. Ссылки и ресурсы идут от корня сайта. -->
+<base href="/qopp-pages/">
+<script>if(location.protocol==='file:')document.querySelector('base').href='./';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Страница не найдена. QOPP</title>
 <style>/* картинки и видео: без перетаскивания, выделения и меню по долгому нажатию; текст остаётся копируемым */
@@ -172,6 +175,8 @@ html{-webkit-tap-highlight-color:transparent}
    на телефоне места нет, там работает меню; прячутся вместе с логотипом при прокрутке */
 @media (min-width:861px){nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}} /* колонки шапки не растут от длинных крошек, крошки обрезаются многоточием */
 .brand{display:flex;align-items:center;gap:20px;min-width:0;max-width:100%;justify-self:start}
+/* Общий первый пункт каталога выделен на любой странице и ширине экрана. */
+.cat-drop .cd-all,.m-menu .mm-all{font-weight:700}
 .nav-crumbs{display:block;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0;}
 .nav-crumbs>*{display:inline}
 .nav-crumbs span[aria-hidden]{margin:0 7px}
@@ -191,6 +196,9 @@ nav.logo-hide .nav-crumbs{opacity:0;pointer-events:none}
 .agree a:hover{color:#14161c}
 /* --- неактивные «Узнать больше» в каталоге спрятаны, пока у линеек нет своих страниц (решение владельца 05.10.2026) --- */
 .strip-acts .pbtn[aria-disabled="true"]{display:none}
+.strip#all{scroll-margin-top:90px}
+.strip#all .strip-link{text-decoration:none}
+.pbtn.models-link{display:flex;width:fit-content;margin:28px auto 0;min-height:46px;font-size:13px;padding:0 30px;border-radius:13px}
 /* --- логотип в шапке: белый над тёмным, чёрный над светлым, на всех ширинах (01.10.2026) ---
    Основной способ, без скрипта: картинка логотипа прозрачна (остаётся для размера и alt), поверх лежит слой с маской
    по форме логотипа. Слой берёт то, что под ним, обесцвечивает, инвертирует и доводит контраст до предела:
@@ -209,6 +217,15 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   nav.logo-hide .logo{opacity:1}
   nav.logo-hide .logo::after{opacity:0}
 }
+.fx-q{display:none;position:absolute;left:-6px;top:-4px;width:65px;height:66px;pointer-events:none;overflow:visible}
+.fx-q .g{fill:rgba(20,22,28,.1)}
+.fx-q .p{fill:none;stroke:#2c83f5;stroke-width:170}
+.fx-q .tl{fill:#2c83f5;opacity:0}
+.fx-q.full .tl{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .fx-q .p{transition:stroke-dashoffset .15s linear}
+  .fx-q .tl{transition:opacity .5s ease}
+}
 @media (max-width:860px){
   /* --- каталог по макету адаптива: заголовок над фото, фото крупнее, кнопки под фото ---
      Без цветных стыков (замечание владельца 05.10.2026): зоны заголовка и кнопок одного цвета с шапкой каталога,
@@ -220,8 +237,6 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   /* хиро текстовых страниц: меньше пустого места сверху и снизу, кикер крупнее (замечание владельца 07.10.2026) */
   .a-hero,.w-hero{min-height:0;padding-top:104px;padding-bottom:36px}
   .kicker{font-size:13px;letter-spacing:.2em}
-  /* кнопка «наверх»: хвост буквы Q вокруг неё не выходит за край экрана */
-  .to-top{right:26px;bottom:32px}
   /* одна кнопка на полосе каталога (владелец 07.10.2026): если у линейки есть своя страница, остаётся «Узнать больше»,
      иначе «Купить»; кнопка по центру, как в макете адаптива */
   .strip-acts a.pbtn:not(.pbtn-buy)~.pbtn-buy{display:none}
@@ -235,7 +250,8 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip{display:flex;flex-direction:column}
   .strip .strip-title,.strip .strip-cap{position:static;order:-1;transform:none;width:auto;text-align:left;align-items:flex-start;padding:22px 16px 6px}
   /* «Все модели» по центру, как на большом экране (владелец 07.10.2026) */
-  .strip#all .strip-title{text-align:center;align-items:center}
+  .strip#all .strip-title{position:relative;top:auto;text-align:center;align-items:center}
+  .strip#all.mdark .strip-title{color:var(--mobile-title,#f2f0ea)}
   .strip .strip-title{font-size:20px}
   .strip .st-rushp{justify-content:flex-start;text-align:left} /* подпись RUSH+ слева, как у остальных (встреча 21.10.2026) */
   .strip .et,.strip .cap-big .et{height:20px;margin:0}
@@ -281,20 +297,71 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip-acts .pbtn svg{width:14px;height:12px}
   .strip-acts .pbtn[aria-disabled="true"]{opacity:.5}
 }
-/* --- мобильное меню: «Оперативная память» это ссылка на свою страницу, стрелка рядом раскрывает подпункты (с 07.10.2026; с 05.10 раскрывалась вся строка) --- */
-.mm-row{display:flex;align-items:stretch}
-.mm-row .mm-si{flex:1 1 auto;border-top:1px solid rgba(20,22,28,.05)}
-.mm-more{flex:none;width:52px;min-height:44px;padding:0;border:0;border-top:1px solid rgba(20,22,28,.05);background:none;cursor:pointer;color:#3c4046;display:flex;align-items:center;justify-content:center}
-.mm-more::after{content:"›";font-size:22px;line-height:1;opacity:.7;transition:transform .25s ease}
-.mm-more.open::after{transform:rotate(90deg)}
-.mm-sub2 .mm-si2{padding-left:58px}
-/* подсветка пункта меню чёрным овалом той же формы, что окантовка, текст в нём белый (владелец, 09.10.2026):
-   на десктопе при наведении, фокусе и на текущей странице, сама окантовка не меняется;
-   в мобильном меню так же выделяется нажатый и текущий пункт */
+/* Мобильная шапка: три контрастные линии без плашки (владелец, 14.12.2026). */
+nav .menu-btn{position:relative;width:44px;height:44px;min-height:44px;padding:0;gap:0;flex:none;
+  border:0;border-radius:0;background:transparent;color:#14161c;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav.on-dark .menu-btn,body:has(.stage) nav:not(.light) .menu-btn{color:#fff}
+nav.light .menu-btn{color:#14161c}
+nav .menu-line{position:absolute;left:8px;right:8px;height:2px;border-radius:1px;background:currentColor;pointer-events:none;
+  transition:transform .22s ease,opacity .18s ease}
+nav .menu-line:nth-child(1){top:13px}
+nav .menu-line:nth-child(2){top:21px}
+nav .menu-line:nth-child(3){top:29px}
+nav .menu-btn.x .menu-line:nth-child(1){transform:translateY(8px) rotate(45deg)}
+nav .menu-btn.x .menu-line:nth-child(2){opacity:0}
+nav .menu-btn.x .menu-line:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Как у логотипа: каждая линия инвертирует и усиливает контраст фона непосредственно под ней. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav .menu-line{background:transparent;-webkit-backdrop-filter:blur(4px) grayscale(1) invert(1) contrast(100);backdrop-filter:blur(4px) grayscale(1) invert(1) contrast(100)}
+}
+/* На планшетах без наведения настольные выпадающие списки недоступны. */
+@media (max-width:860px),(hover:none){
+  /* Хвост Q выступает на 4 px вправо и на 6 px вниз. При скрытии панели
+     браузера safe-area может быть нулевой даже у скруглённого экрана. */
+  .to-top{
+    width:40px;height:40px;padding:0;border:0;overflow:visible;
+    right:calc(24px + env(safe-area-inset-right,0px));
+    bottom:max(38px,calc(18px + env(safe-area-inset-bottom,0px)));
+  }
+  .to-top::after{content:"";position:absolute;inset:-4px}
+  .to-top .fx-q{display:block;width:46px;height:47px;left:-2px;top:-1px}
+  .to-top .fx-q-face{clip-path:url(#fx-q-light)}
+  .to-top svg:first-child{width:20px;height:20px;transform:translateY(-1.5px)}
+  nav .menu-pill,.nav-crumbs{display:none}
+  nav .menu-btn,#m-menu{display:flex}
+}
+/* Размеры и полупрозрачная подложка прежнего меню, без овальных обводок. */
+#m-menu{--mobile-menu-top:76px;top:var(--mobile-menu-top);max-height:calc(100vh - var(--mobile-menu-top) - 16px);
+  max-height:calc(100dvh - var(--mobile-menu-top) - 16px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+  padding:6px 0;border:0;border-radius:24px;background:rgba(255,255,255,.86);color:#14161c;
+  box-shadow:0 14px 44px rgba(20,22,28,.23);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);visibility:hidden}
+#m-menu.open{visibility:visible}
+#m-menu :is(.mi,.mm-si,.mm-more,.mm-sub,.mm-sub2,.mm-row){border:0;border-radius:0;background:none;box-shadow:none}
+#m-menu :is(.mi,.mm-si,.mm-more)::before,#m-menu :is(.mi,.mm-si,.mm-more)::after{content:none;display:none}
+#m-menu .mi{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;
+  margin:0;padding:18px 24px;font-family:inherit;font-size:18px;font-weight:500;line-height:1.5;letter-spacing:0;text-align:left;text-decoration:none;color:#14161c;cursor:pointer}
+#m-menu .mm-si{display:flex;align-items:center;min-height:54px;padding:14px 16px 14px clamp(24px,9vw,40px);font-size:16.5px;font-weight:500;line-height:1.45;color:#34383e;text-decoration:none}
+#m-menu .mm-sub{background:rgba(246,246,247,.92)}
+#m-menu .mm-sub2{background:rgba(20,22,28,.035)}
+#m-menu .mm-row{display:flex;align-items:stretch}
+#m-menu .mm-row .mm-si{flex:1;min-width:0}
+#m-menu .mm-more{flex:none;display:flex;align-items:center;justify-content:center;width:64px;min-height:54px;padding:0;color:#3c4046;cursor:pointer}
+#m-menu .mm-si2{padding-left:clamp(38px,14vw,58px);font-size:16px}
+#m-menu .mm-chevron{flex:none;transform:rotate(-90deg);transition:transform .22s ease}
+#m-menu [aria-expanded="true"]>.mm-chevron{transform:none}
+#m-menu :is(a,button):active{background:rgba(20,22,28,.06)}
+#m-menu [aria-current="page"]{font-weight:600;color:#14161c}
+#m-menu .mm-all{font-weight:700}
+#m-menu :is(a,button):focus-visible{outline:2px solid #14161c;outline-offset:-3px;border-radius:0}
+@media(prefers-reduced-motion:reduce){nav .menu-line,#m-menu,#m-menu .mm-chevron{transition:none}}
+@media(forced-colors:active){nav .menu-line{background:ButtonText;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Настольное меню сохраняет овальную подсветку при наведении, фокусе и на текущей странице. */
+.menu-pill button.mi{font-family:inherit;line-height:inherit;border:0;background:transparent;cursor:pointer}
+.cat-drop{visibility:hidden;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}
+.cat-drop.open{visibility:visible}
+.cat-drop .cd-item:focus-visible+.cd-sub,.cat-drop .cd-sub:focus-within{max-height:140px}
 .menu-pill .mi:hover,.menu-pill .mi:focus-visible,.menu-pill .mi.active{background:#14161c;color:#fff}
-/* в мобильном меню пункты не подсвечиваются вовсе, панель единым слоем (владелец, 21.10.2026: подсветка выглядела как
-   случайное выделение «Контактов»); панель полупрозрачная с размытием, а не глухая белая */
-.m-menu{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
 /* кнопка «Купить» голубая на всех страницах (одно правило вместо копий на страницах каталога; владелец, 09.10 и 21.10.2026) */
 .pbtn-buy{
   color:#14161c;
@@ -308,7 +375,7 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
     inset 0 0 26px rgba(255,255,255,.1),
     0 10px 26px rgba(44,131,245,.3);
 }
-.pbtn-buy:hover{
+.pbtn-buy:is(:hover,.is-buy-active){
   border-color:rgba(226,238,255,.85);
   background:
     linear-gradient(168deg,rgba(110,175,255,.96),rgba(60,142,250,.98) 64%),
@@ -319,12 +386,12 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
     inset 0 0 30px rgba(255,255,255,.14),
     0 16px 36px rgba(44,131,245,.42);
 }
+/* Только повторный выбор прерывает предыдущий проход блика. */
+.pbtn-buy.is-buy-pending::before{transition:none}
 @media (max-width:1024px){
   /* --- шапка --- */
   .menu-pill .mi{display:inline-flex;align-items:center;min-height:44px}
   nav .logo{display:flex;align-items:center;min-height:44px}
-  /* кнопка «Меню» меньше и ближе по высоте к логотипу, без большого белого ореола (владелец, 21.10.2026) */
-  .menu-btn{min-height:40px;padding:0 16px;font-size:14px;gap:6px;box-shadow:0 3px 12px rgba(0,0,0,.22)}
   /* --- подвал --- */
   .coop-form input:not([type=checkbox]){font-size:16px;min-height:48px;padding:12px 14px;max-width:none}
   .foot-btn{font-size:16px;min-height:48px;max-width:none}
@@ -363,14 +430,98 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
 }
 </style>
 <script>
-/* мобильное меню: вложенный пункт (.mm-more) раскрывает список под собой */
-document.addEventListener('click',function(e){
-  var t=e.target.closest&&e.target.closest('.mm-more');if(!t)return;
-  var row=t.closest('.mm-row')||t,s=row.nextElementSibling,open=s.hidden;s.hidden=!open;t.classList.toggle('open',open);t.setAttribute('aria-expanded',open);
-});
-
+/* При выборе варианта временно включаем обычное состояние наведения.
+   Если «Где купить» ниже экрана, ждём появления кнопки в кадре. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar=document.querySelector('#pbar .pbtn-buy');
+  if(!bar&&!document.getElementById('store-grid'))return;
+  const touch=matchMedia('(hover:none),(max-width:700px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)');
+  const timers=new WeakMap();
+  function reset(button){
+    clearTimeout(timers.get(button));
+    button.classList.remove('is-buy-active');
+  }
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.intersectionRatio<.7)continue;
+      const button=entry.target;
+      reveal.unobserve(button);
+      button.classList.remove('is-buy-pending');
+      if(!touch.matches||reduced.matches)continue;
+      button.classList.add('is-buy-active');
+      // Через 330 мс полоса уже за правым краем. Снимаем наведение сразу,
+      // чтобы обратный проход начался до замедления за пределами кнопки.
+      timers.set(button,setTimeout(()=>reset(button),330));
+    }
+  },{threshold:.7});
+  function highlight(option){
+    if(!touch.matches||reduced.matches)return;
+    const button=option.closest('.store-card')?.querySelector('.store-buy')||bar;
+    if(!button)return;
+    reveal.unobserve(button);
+    reset(button);
+    button.classList.add('is-buy-pending');
+    reveal.observe(button);
+  }
+  document.addEventListener('click',event=>{
+    const option=event.target.closest('button:is([data-store-option],.nvme-opt,.opt):enabled');
+    if(option)highlight(option);
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.matches('[data-store-select]'))highlight(event.target);
+  });
+  function stop(){
+    reveal.disconnect();
+    document.querySelectorAll('.is-buy-active,.is-buy-pending').forEach(button=>{
+      button.classList.remove('is-buy-pending');
+      reset(button);
+    });
+  }
+  touch.addEventListener('change',stop);
+  reduced.addEventListener('change',stop);
+},{once:true});
+/* Общее состояние и доступность, в том числе для страниц со своими обработчиками меню. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const button=document.querySelector('.menu-btn'),menu=document.getElementById('m-menu');
+  if(!button||!menu)return;
+  const setAttr=(element,name,value)=>{if(element.getAttribute(name)!==value)element.setAttribute(name,value)};
+  function sync(){
+    const open=menu.classList.contains('open');
+    menu.inert=!open;setAttr(menu,'aria-hidden',String(!open));
+    setAttr(button,'aria-expanded',String(open));setAttr(button,'aria-label',open?'Закрыть меню':'Открыть меню');
+    if(button.classList.contains('x')!==open)button.classList.toggle('x',open);
+    menu.querySelectorAll('button[aria-controls]').forEach(control=>{
+      const sub=document.getElementById(control.getAttribute('aria-controls'));
+      if(sub)setAttr(control,'aria-expanded',String(!sub.hidden));
+    });
+    if(open){
+      const nav=button.closest('nav');
+      menu.style.setProperty('--mobile-menu-top',Math.max(8,Math.round(nav.getBoundingClientRect().bottom+8))+'px');
+    }
+  }
+  function close(focus=false){
+    menu.classList.remove('open');sync();
+    if(focus)button.focus({preventScroll:true});
+  }
+  new MutationObserver(sync).observe(menu,{attributes:true,subtree:true,attributeFilter:['class','hidden']});
+  document.addEventListener('click',event=>{
+    const more=event.target.closest('.mm-more');
+    if(more&&menu.contains(more)){
+      const sub=document.getElementById(more.getAttribute('aria-controls'));
+      sub.hidden=!sub.hidden;more.classList.toggle('open',!sub.hidden);sync();
+    }else if(menu.classList.contains('open')&&!menu.contains(event.target)&&!button.contains(event.target))close();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.classList.contains('open')){event.preventDefault();close(true)}
+  });
+  document.addEventListener('focusin',event=>{
+    if(menu.classList.contains('open')&&!menu.contains(event.target)&&!button.contains(event.target))close();
+  });
+  addEventListener('resize',()=>{if(!button.getClientRects().length)close();else sync()});
+  sync();
+},{once:true});
 </script>
-<link rel="expect" href="#top" blocking="render">
 <style id="motion">
 /* ============ переходы между страницами (с 01.10.2026) ============
    build.py вставляет этот блок перед </head> каждой страницы и в site/404.html, сразу после мобильного.
@@ -540,7 +691,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <h1 data-t="Такой страницы нет или она в разработке">Такой страницы нет или она в разработке</h1>
     <div class="acts">
       <a class="pbtn pbtn-gold" href="index.html">На главную</a>
-      <a class="pbtn" href="ssd.html">Каталог
+      <a class="pbtn" href="catalog.html">Все Товары
         <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -550,6 +701,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <nav class="err-nav" aria-label="Быстрые ссылки">
   <div class="in">
     <b>Куда дальше</b>
+    <a href="catalog.html"><strong>Все Товары</strong></a>
     <a href="ssd.html">Внутренние SSD</a>
     <a href="ssd-sata.html">SSD SATA</a>
     <a href="warranty.html">Гарантия</a>

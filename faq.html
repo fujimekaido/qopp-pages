@@ -582,6 +582,8 @@ html{-webkit-tap-highlight-color:transparent}
    на телефоне места нет, там работает меню; прячутся вместе с логотипом при прокрутке */
 @media (min-width:861px){nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}} /* колонки шапки не растут от длинных крошек, крошки обрезаются многоточием */
 .brand{display:flex;align-items:center;gap:20px;min-width:0;max-width:100%;justify-self:start}
+/* Общий первый пункт каталога выделен на любой странице и ширине экрана. */
+.cat-drop .cd-all,.m-menu .mm-all{font-weight:700}
 .nav-crumbs{display:block;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0;}
 .nav-crumbs>*{display:inline}
 .nav-crumbs span[aria-hidden]{margin:0 7px}
@@ -601,6 +603,9 @@ nav.logo-hide .nav-crumbs{opacity:0;pointer-events:none}
 .agree a:hover{color:#14161c}
 /* --- неактивные «Узнать больше» в каталоге спрятаны, пока у линеек нет своих страниц (решение владельца 05.10.2026) --- */
 .strip-acts .pbtn[aria-disabled="true"]{display:none}
+.strip#all{scroll-margin-top:90px}
+.strip#all .strip-link{text-decoration:none}
+.pbtn.models-link{display:flex;width:fit-content;margin:28px auto 0;min-height:46px;font-size:13px;padding:0 30px;border-radius:13px}
 /* --- логотип в шапке: белый над тёмным, чёрный над светлым, на всех ширинах (01.10.2026) ---
    Основной способ, без скрипта: картинка логотипа прозрачна (остаётся для размера и alt), поверх лежит слой с маской
    по форме логотипа. Слой берёт то, что под ним, обесцвечивает, инвертирует и доводит контраст до предела:
@@ -619,6 +624,15 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   nav.logo-hide .logo{opacity:1}
   nav.logo-hide .logo::after{opacity:0}
 }
+.fx-q{display:none;position:absolute;left:-6px;top:-4px;width:65px;height:66px;pointer-events:none;overflow:visible}
+.fx-q .g{fill:rgba(20,22,28,.1)}
+.fx-q .p{fill:none;stroke:#2c83f5;stroke-width:170}
+.fx-q .tl{fill:#2c83f5;opacity:0}
+.fx-q.full .tl{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .fx-q .p{transition:stroke-dashoffset .15s linear}
+  .fx-q .tl{transition:opacity .5s ease}
+}
 @media (max-width:860px){
   /* --- каталог по макету адаптива: заголовок над фото, фото крупнее, кнопки под фото ---
      Без цветных стыков (замечание владельца 05.10.2026): зоны заголовка и кнопок одного цвета с шапкой каталога,
@@ -630,8 +644,6 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   /* хиро текстовых страниц: меньше пустого места сверху и снизу, кикер крупнее (замечание владельца 07.10.2026) */
   .a-hero,.w-hero{min-height:0;padding-top:104px;padding-bottom:36px}
   .kicker{font-size:13px;letter-spacing:.2em}
-  /* кнопка «наверх»: хвост буквы Q вокруг неё не выходит за край экрана */
-  .to-top{right:26px;bottom:32px}
   /* одна кнопка на полосе каталога (владелец 07.10.2026): если у линейки есть своя страница, остаётся «Узнать больше»,
      иначе «Купить»; кнопка по центру, как в макете адаптива */
   .strip-acts a.pbtn:not(.pbtn-buy)~.pbtn-buy{display:none}
@@ -645,7 +657,8 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip{display:flex;flex-direction:column}
   .strip .strip-title,.strip .strip-cap{position:static;order:-1;transform:none;width:auto;text-align:left;align-items:flex-start;padding:22px 16px 6px}
   /* «Все модели» по центру, как на большом экране (владелец 07.10.2026) */
-  .strip#all .strip-title{text-align:center;align-items:center}
+  .strip#all .strip-title{position:relative;top:auto;text-align:center;align-items:center}
+  .strip#all.mdark .strip-title{color:var(--mobile-title,#f2f0ea)}
   .strip .strip-title{font-size:20px}
   .strip .st-rushp{justify-content:flex-start;text-align:left} /* подпись RUSH+ слева, как у остальных (встреча 21.10.2026) */
   .strip .et,.strip .cap-big .et{height:20px;margin:0}
@@ -691,20 +704,71 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip-acts .pbtn svg{width:14px;height:12px}
   .strip-acts .pbtn[aria-disabled="true"]{opacity:.5}
 }
-/* --- мобильное меню: «Оперативная память» это ссылка на свою страницу, стрелка рядом раскрывает подпункты (с 07.10.2026; с 05.10 раскрывалась вся строка) --- */
-.mm-row{display:flex;align-items:stretch}
-.mm-row .mm-si{flex:1 1 auto;border-top:1px solid rgba(20,22,28,.05)}
-.mm-more{flex:none;width:52px;min-height:44px;padding:0;border:0;border-top:1px solid rgba(20,22,28,.05);background:none;cursor:pointer;color:#3c4046;display:flex;align-items:center;justify-content:center}
-.mm-more::after{content:"›";font-size:22px;line-height:1;opacity:.7;transition:transform .25s ease}
-.mm-more.open::after{transform:rotate(90deg)}
-.mm-sub2 .mm-si2{padding-left:58px}
-/* подсветка пункта меню чёрным овалом той же формы, что окантовка, текст в нём белый (владелец, 09.10.2026):
-   на десктопе при наведении, фокусе и на текущей странице, сама окантовка не меняется;
-   в мобильном меню так же выделяется нажатый и текущий пункт */
+/* Мобильная шапка: три контрастные линии без плашки (владелец, 14.12.2026). */
+nav .menu-btn{position:relative;width:44px;height:44px;min-height:44px;padding:0;gap:0;flex:none;
+  border:0;border-radius:0;background:transparent;color:#14161c;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav.on-dark .menu-btn,body:has(.stage) nav:not(.light) .menu-btn{color:#fff}
+nav.light .menu-btn{color:#14161c}
+nav .menu-line{position:absolute;left:8px;right:8px;height:2px;border-radius:1px;background:currentColor;pointer-events:none;
+  transition:transform .22s ease,opacity .18s ease}
+nav .menu-line:nth-child(1){top:13px}
+nav .menu-line:nth-child(2){top:21px}
+nav .menu-line:nth-child(3){top:29px}
+nav .menu-btn.x .menu-line:nth-child(1){transform:translateY(8px) rotate(45deg)}
+nav .menu-btn.x .menu-line:nth-child(2){opacity:0}
+nav .menu-btn.x .menu-line:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Как у логотипа: каждая линия инвертирует и усиливает контраст фона непосредственно под ней. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav .menu-line{background:transparent;-webkit-backdrop-filter:blur(4px) grayscale(1) invert(1) contrast(100);backdrop-filter:blur(4px) grayscale(1) invert(1) contrast(100)}
+}
+/* На планшетах без наведения настольные выпадающие списки недоступны. */
+@media (max-width:860px),(hover:none){
+  /* Хвост Q выступает на 4 px вправо и на 6 px вниз. При скрытии панели
+     браузера safe-area может быть нулевой даже у скруглённого экрана. */
+  .to-top{
+    width:40px;height:40px;padding:0;border:0;overflow:visible;
+    right:calc(24px + env(safe-area-inset-right,0px));
+    bottom:max(38px,calc(18px + env(safe-area-inset-bottom,0px)));
+  }
+  .to-top::after{content:"";position:absolute;inset:-4px}
+  .to-top .fx-q{display:block;width:46px;height:47px;left:-2px;top:-1px}
+  .to-top .fx-q-face{clip-path:url(#fx-q-light)}
+  .to-top svg:first-child{width:20px;height:20px;transform:translateY(-1.5px)}
+  nav .menu-pill,.nav-crumbs{display:none}
+  nav .menu-btn,#m-menu{display:flex}
+}
+/* Размеры и полупрозрачная подложка прежнего меню, без овальных обводок. */
+#m-menu{--mobile-menu-top:76px;top:var(--mobile-menu-top);max-height:calc(100vh - var(--mobile-menu-top) - 16px);
+  max-height:calc(100dvh - var(--mobile-menu-top) - 16px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+  padding:6px 0;border:0;border-radius:24px;background:rgba(255,255,255,.86);color:#14161c;
+  box-shadow:0 14px 44px rgba(20,22,28,.23);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);visibility:hidden}
+#m-menu.open{visibility:visible}
+#m-menu :is(.mi,.mm-si,.mm-more,.mm-sub,.mm-sub2,.mm-row){border:0;border-radius:0;background:none;box-shadow:none}
+#m-menu :is(.mi,.mm-si,.mm-more)::before,#m-menu :is(.mi,.mm-si,.mm-more)::after{content:none;display:none}
+#m-menu .mi{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;
+  margin:0;padding:18px 24px;font-family:inherit;font-size:18px;font-weight:500;line-height:1.5;letter-spacing:0;text-align:left;text-decoration:none;color:#14161c;cursor:pointer}
+#m-menu .mm-si{display:flex;align-items:center;min-height:54px;padding:14px 16px 14px clamp(24px,9vw,40px);font-size:16.5px;font-weight:500;line-height:1.45;color:#34383e;text-decoration:none}
+#m-menu .mm-sub{background:rgba(246,246,247,.92)}
+#m-menu .mm-sub2{background:rgba(20,22,28,.035)}
+#m-menu .mm-row{display:flex;align-items:stretch}
+#m-menu .mm-row .mm-si{flex:1;min-width:0}
+#m-menu .mm-more{flex:none;display:flex;align-items:center;justify-content:center;width:64px;min-height:54px;padding:0;color:#3c4046;cursor:pointer}
+#m-menu .mm-si2{padding-left:clamp(38px,14vw,58px);font-size:16px}
+#m-menu .mm-chevron{flex:none;transform:rotate(-90deg);transition:transform .22s ease}
+#m-menu [aria-expanded="true"]>.mm-chevron{transform:none}
+#m-menu :is(a,button):active{background:rgba(20,22,28,.06)}
+#m-menu [aria-current="page"]{font-weight:600;color:#14161c}
+#m-menu .mm-all{font-weight:700}
+#m-menu :is(a,button):focus-visible{outline:2px solid #14161c;outline-offset:-3px;border-radius:0}
+@media(prefers-reduced-motion:reduce){nav .menu-line,#m-menu,#m-menu .mm-chevron{transition:none}}
+@media(forced-colors:active){nav .menu-line{background:ButtonText;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Настольное меню сохраняет овальную подсветку при наведении, фокусе и на текущей странице. */
+.menu-pill button.mi{font-family:inherit;line-height:inherit;border:0;background:transparent;cursor:pointer}
+.cat-drop{visibility:hidden;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain}
+.cat-drop.open{visibility:visible}
+.cat-drop .cd-item:focus-visible+.cd-sub,.cat-drop .cd-sub:focus-within{max-height:140px}
 .menu-pill .mi:hover,.menu-pill .mi:focus-visible,.menu-pill .mi.active{background:#14161c;color:#fff}
-/* в мобильном меню пункты не подсвечиваются вовсе, панель единым слоем (владелец, 21.10.2026: подсветка выглядела как
-   случайное выделение «Контактов»); панель полупрозрачная с размытием, а не глухая белая */
-.m-menu{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
 /* кнопка «Купить» голубая на всех страницах (одно правило вместо копий на страницах каталога; владелец, 09.10 и 21.10.2026) */
 .pbtn-buy{
   color:#14161c;
@@ -718,7 +782,7 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
     inset 0 0 26px rgba(255,255,255,.1),
     0 10px 26px rgba(44,131,245,.3);
 }
-.pbtn-buy:hover{
+.pbtn-buy:is(:hover,.is-buy-active){
   border-color:rgba(226,238,255,.85);
   background:
     linear-gradient(168deg,rgba(110,175,255,.96),rgba(60,142,250,.98) 64%),
@@ -729,12 +793,12 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
     inset 0 0 30px rgba(255,255,255,.14),
     0 16px 36px rgba(44,131,245,.42);
 }
+/* Только повторный выбор прерывает предыдущий проход блика. */
+.pbtn-buy.is-buy-pending::before{transition:none}
 @media (max-width:1024px){
   /* --- шапка --- */
   .menu-pill .mi{display:inline-flex;align-items:center;min-height:44px}
   nav .logo{display:flex;align-items:center;min-height:44px}
-  /* кнопка «Меню» меньше и ближе по высоте к логотипу, без большого белого ореола (владелец, 21.10.2026) */
-  .menu-btn{min-height:40px;padding:0 16px;font-size:14px;gap:6px;box-shadow:0 3px 12px rgba(0,0,0,.22)}
   /* --- подвал --- */
   .coop-form input:not([type=checkbox]){font-size:16px;min-height:48px;padding:12px 14px;max-width:none}
   .foot-btn{font-size:16px;min-height:48px;max-width:none}
@@ -773,14 +837,98 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
 }
 </style>
 <script>
-/* мобильное меню: вложенный пункт (.mm-more) раскрывает список под собой */
-document.addEventListener('click',function(e){
-  var t=e.target.closest&&e.target.closest('.mm-more');if(!t)return;
-  var row=t.closest('.mm-row')||t,s=row.nextElementSibling,open=s.hidden;s.hidden=!open;t.classList.toggle('open',open);t.setAttribute('aria-expanded',open);
-});
-
+/* При выборе варианта временно включаем обычное состояние наведения.
+   Если «Где купить» ниже экрана, ждём появления кнопки в кадре. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar=document.querySelector('#pbar .pbtn-buy');
+  if(!bar&&!document.getElementById('store-grid'))return;
+  const touch=matchMedia('(hover:none),(max-width:700px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)');
+  const timers=new WeakMap();
+  function reset(button){
+    clearTimeout(timers.get(button));
+    button.classList.remove('is-buy-active');
+  }
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.intersectionRatio<.7)continue;
+      const button=entry.target;
+      reveal.unobserve(button);
+      button.classList.remove('is-buy-pending');
+      if(!touch.matches||reduced.matches)continue;
+      button.classList.add('is-buy-active');
+      // Через 330 мс полоса уже за правым краем. Снимаем наведение сразу,
+      // чтобы обратный проход начался до замедления за пределами кнопки.
+      timers.set(button,setTimeout(()=>reset(button),330));
+    }
+  },{threshold:.7});
+  function highlight(option){
+    if(!touch.matches||reduced.matches)return;
+    const button=option.closest('.store-card')?.querySelector('.store-buy')||bar;
+    if(!button)return;
+    reveal.unobserve(button);
+    reset(button);
+    button.classList.add('is-buy-pending');
+    reveal.observe(button);
+  }
+  document.addEventListener('click',event=>{
+    const option=event.target.closest('button:is([data-store-option],.nvme-opt,.opt):enabled');
+    if(option)highlight(option);
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.matches('[data-store-select]'))highlight(event.target);
+  });
+  function stop(){
+    reveal.disconnect();
+    document.querySelectorAll('.is-buy-active,.is-buy-pending').forEach(button=>{
+      button.classList.remove('is-buy-pending');
+      reset(button);
+    });
+  }
+  touch.addEventListener('change',stop);
+  reduced.addEventListener('change',stop);
+},{once:true});
+/* Общее состояние и доступность, в том числе для страниц со своими обработчиками меню. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const button=document.querySelector('.menu-btn'),menu=document.getElementById('m-menu');
+  if(!button||!menu)return;
+  const setAttr=(element,name,value)=>{if(element.getAttribute(name)!==value)element.setAttribute(name,value)};
+  function sync(){
+    const open=menu.classList.contains('open');
+    menu.inert=!open;setAttr(menu,'aria-hidden',String(!open));
+    setAttr(button,'aria-expanded',String(open));setAttr(button,'aria-label',open?'Закрыть меню':'Открыть меню');
+    if(button.classList.contains('x')!==open)button.classList.toggle('x',open);
+    menu.querySelectorAll('button[aria-controls]').forEach(control=>{
+      const sub=document.getElementById(control.getAttribute('aria-controls'));
+      if(sub)setAttr(control,'aria-expanded',String(!sub.hidden));
+    });
+    if(open){
+      const nav=button.closest('nav');
+      menu.style.setProperty('--mobile-menu-top',Math.max(8,Math.round(nav.getBoundingClientRect().bottom+8))+'px');
+    }
+  }
+  function close(focus=false){
+    menu.classList.remove('open');sync();
+    if(focus)button.focus({preventScroll:true});
+  }
+  new MutationObserver(sync).observe(menu,{attributes:true,subtree:true,attributeFilter:['class','hidden']});
+  document.addEventListener('click',event=>{
+    const more=event.target.closest('.mm-more');
+    if(more&&menu.contains(more)){
+      const sub=document.getElementById(more.getAttribute('aria-controls'));
+      sub.hidden=!sub.hidden;more.classList.toggle('open',!sub.hidden);sync();
+    }else if(menu.classList.contains('open')&&!menu.contains(event.target)&&!button.contains(event.target))close();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.classList.contains('open')){event.preventDefault();close(true)}
+  });
+  document.addEventListener('focusin',event=>{
+    if(menu.classList.contains('open')&&!menu.contains(event.target)&&!button.contains(event.target))close();
+  });
+  addEventListener('resize',()=>{if(!button.getClientRects().length)close();else sync()});
+  sync();
+},{once:true});
 </script>
-<link rel="expect" href="#top" blocking="render">
 <style id="motion">
 /* ============ переходы между страницами (с 01.10.2026) ============
    build.py вставляет этот блок перед </head> каждой страницы и в site/404.html, сразу после мобильного.
@@ -941,16 +1089,18 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <img src="assets/logo.png" alt="QOPP. На главную" width="384" height="152">
   </a><p class="nav-crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">›</span><span aria-current="page">Вопросы и ответы</span></p></div>
   <div class="menu-pill">
-    <a class="mi" id="mi-catalog">Каталог</a>
+    <a class="mi" id="mi-catalog" href="catalog.html" aria-controls="cat-drop" aria-expanded="false">Каталог</a>
     <a class="mi" href="warranty.html">Гарантия</a>
-    <a class="mi active" id="mi-contacts">Контакты</a>
+    <button class="mi active" type="button" id="mi-contacts" aria-controls="contact-drop" aria-expanded="false">Контакты</button>
     <a class="mi" href="about.html">О компании</a>
   </div>
-  <button class="menu-btn" aria-expanded="false" aria-controls="m-menu">Меню
-    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="m-menu">
+    <span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span>
   </button>
 </nav>
+
 <div class="cat-drop" id="cat-drop" aria-label="Категории каталога">
+  <a class="cd-item cd-all" href="catalog.html">Все Товары</a>
   <a class="cd-item" href="ssd.html">Внутренние SSD</a>
   <a class="cd-item" href="ram.html">Оперативная память</a>
   <div class="cd-sub">
@@ -959,7 +1109,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   </div>
   <a class="cd-item" href="microsd.html">Карты памяти</a>
   <a class="cd-item" href="usb.html">Флеш-накопители</a>
-  <a class="cd-item" href="notebooks.html">Ноутбуки</a>
+  <a class="cd-item" href="qbook-product.html">Ноутбуки</a>
 </div>
 <div class="cat-drop" id="contact-drop" aria-label="Контакты">
   <a class="cd-item" href="support.html">Поддержка</a>
@@ -968,27 +1118,45 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 </div>
 <button class="to-top" id="to-top" aria-label="Наверх">
   <svg width="20" height="20" viewBox="0 0 22 30" fill="none" aria-hidden="true"><path d="M11 26V8m0 0 7 7m-7-7-7 7" stroke="#b8863b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="fx-q" viewBox="0 0 804 816" aria-hidden="true">
+    <defs>
+      <path id="fx-q-shape" d="M536 697Q466 724 383 724Q274 724 186.5 677Q99 630 49.5 547.5Q0 465 0 362Q0 259 49.5 176.5Q99 94 186.5 47Q274 0 383 0Q492 0 579 47Q666 94 716 176.5Q766 259 766 362Q766 465 716 547Q704 567 690 585L804 816ZM602 362Q602 297 573.5 246Q545 195 495 166.5Q445 138 383 138Q321 138 271 166.5Q221 195 192.5 246Q164 297 164 362Q164 427 192.5 478Q221 529 271 557.5Q321 586 383 586Q445 586 495 557.5Q545 529 573.5 478Q602 427 602 362Z"/>
+      <clipPath id="fxc"><use href="#fx-q-shape"/></clipPath>
+      <clipPath id="fxr"><ellipse cx="383" cy="362" rx="383" ry="362"/></clipPath>
+      <!-- Просвет более лёгкого начертания Q. Внешний контур и ход индикатора общие. -->
+      <clipPath id="fx-q-light"><path clip-rule="evenodd" d="M-1 -1H805V817H-1ZM383 634Q443 634 494 614Q544 594 582 557Q619 520 640 470Q661 421 661 362Q661 303 640 254Q619 205 582 168Q544 131 494 111Q443 91 383 91Q323 91 272 111Q221 131 183 168Q146 205 125 254Q104 303 104 362Q104 421 125 470Q146 520 183 557Q221 594 272 614Q323 634 383 634Z"/></clipPath>
+      <mask id="fxm"><rect width="804" height="816" fill="#fff"/><ellipse cx="383" cy="362" rx="386" ry="365" fill="#000"/></mask>
+    </defs>
+    <g class="fx-q-face">
+      <use class="g" href="#fx-q-shape"/>
+      <g clip-path="url(#fxc)"><g clip-path="url(#fxr)">
+        <ellipse class="p" cx="383" cy="362" rx="301" ry="293" pathLength="1000" transform="rotate(-90 383 362)" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      </g></g>
+      <use class="tl" href="#fx-q-shape" mask="url(#fxm)"/>
+    </g>
+  </svg>
 </button>
-<div class="m-menu" id="m-menu">
-  <a class="mi" id="mm-catalog">Каталог</a>
-  <div class="mm-sub" hidden>
+<div class="m-menu" id="m-menu" role="navigation" aria-label="Мобильная навигация" aria-hidden="true" inert>
+  <button class="mi mm-toggle" id="mm-catalog" type="button" aria-expanded="false" aria-controls="mm-catalog-sub">Каталог<svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="mm-sub" id="mm-catalog-sub" hidden>
+    <a class="mm-si mm-all" href="catalog.html">Все Товары</a>
     <a class="mm-si" href="ssd.html">Внутренние SSD</a>
     <!-- «Оперативная память» снова ссылка на свою страницу (владелец 07.10.2026: с телефона на неё было не попасть), подпункты раскрывает стрелка рядом -->
     <div class="mm-row">
       <a class="mm-si" href="ram.html">Оперативная память</a>
-      <button class="mm-more" type="button" aria-expanded="false" aria-label="Подпункты раздела «Оперативная память»"></button>
+      <button class="mm-more" type="button" aria-expanded="false" aria-controls="mm-ram-sub" aria-label="Подпункты раздела «Оперативная память»"><svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <div class="mm-sub2" hidden>
+    <div class="mm-sub2" id="mm-ram-sub" hidden>
       <a class="mm-si mm-si2" href="udimm.html">Для персонального компьютера</a>
       <a class="mm-si mm-si2" href="sodimm.html">Для ноутбука</a>
     </div>
     <a class="mm-si" href="microsd.html">Карты памяти</a>
     <a class="mm-si" href="usb.html">Флеш-накопители</a>
-    <a class="mm-si" href="notebooks.html">Ноутбуки</a>
+    <a class="mm-si" href="qbook-product.html">Ноутбуки</a>
   </div>
   <a class="mi" href="warranty.html">Гарантия</a>
-  <a class="mi" id="mm-contacts">Контакты</a>
-  <div class="mm-sub" hidden>
+  <button class="mi mm-toggle" id="mm-contacts" type="button" aria-expanded="false" aria-controls="mm-contacts-sub">Контакты<svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="mm-sub" id="mm-contacts-sub" hidden>
     <a class="mm-si" href="support.html">Поддержка</a>
     <a class="mm-si" href="partners.html">Сотрудничество</a>
     <a class="mm-si" href="faq.html" aria-current="page">Вопросы и ответы</a>
@@ -1292,7 +1460,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <details class="qa" id="usb-models" data-cat="usb" data-k="флешка флэшка модели q120fl q140fl type-c двусторонняя металлическая">
         <summary><span class="qa-q">Какие флеш-накопители есть у QOPP и чем они отличаются?</span><span class="qa-ic" aria-hidden="true"></span></summary>
         <div class="qa-a">
-        <p>Моделей две, обе с интерфейсом USB 3.2. Первая: металлический накопитель с разъёмом USB-A и кольцом для ключей, объёмы 32, 64 и 128 ГБ. Вторая: двусторонний накопитель с разъёмами USB-A и Type-C, объёмы от 32 до 256 ГБ. Он подключается и к компьютеру, и к телефону без переходника.</p>
+        <p>Модель Q120FL с разъёмом USB-A и кольцом для ключей поддерживает USB 3.1 Gen 1. Доступны объёмы 32, 64 и 128 ГБ. У моделей USB 3.2 BIG и USB 3.2 SMALL два разъёма — USB-A и USB Type-C. Обе поддерживают USB 3.2 Gen 1 и выпускаются в объёмах от 32 до 256 ГБ.</p>
         </div>
       </details>
       <details class="qa" id="usb-speed" data-cat="usb" data-k="флешка флэшка медленно копирует скорость записи usb 2.0 3.0">
@@ -1378,7 +1546,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     </div>
   </section>
 </main>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как понять, подойдёт ли память к моему ноутбуку или ПК?", "acceptedAnswer": {"@type": "Answer", "text": "Совпасть должны поколение (DDR3, DDR4 или DDR5) и формат: SO-DIMM для ноутбука, UDIMM для настольного ПК. Поколения физически несовместимы: ключ на плате стоит в разных местах, модуль просто не встанет в чужой слот. Поколение и формат видны в диспетчере задач Windows на вкладке «Производительность» → «Память» или в бесплатной программе CPU-Z. Если частота модуля выше той, что поддерживает устройство, память заработает на частоте устройства. Не уверены? Пройдите подбор за минуту или напишите в поддержку точную модель устройства."}}, {"@type": "Question", "name": "Как понять, подойдёт ли SSD к моему ноутбуку или ПК?", "acceptedAnswer": {"@type": "Answer", "text": "Накопитель 2.5\" встанет в любой ноутбук или ПК с отсеком 2.5\" и портом SATA, его толщина 7 мм. Для M.2 важен тип слота: SATA или NVMe. Разъёмы похожи, но не взаимозаменяемы, тип слота указан в характеристиках ноутбука или материнской платы. NVMe PCI-E 4.0 работает и в слоте PCI-E 3.0: совместимость полная, скорость будет ограничена возможностями слота. Длина наших M.2 80 мм (типоразмер 2280): проверьте, что в устройстве есть место под эту длину."}}, {"@type": "Question", "name": "Какая карта памяти нужна для видеорегистратора, камеры и съёмки 4K?", "acceptedAnswer": {"@type": "Answer", "text": "Класс U3 V30: он гарантирует запись не ниже 30 МБ/с без провалов, этого хватает для 4K. Такой класс у линеек RUSH и RUSH+, они рассчитаны на постоянную циклическую перезапись, как в видеорегистраторе или камере наблюдения. Проверьте максимальный объём карты, который поддерживает устройство, и перед первым использованием отформатируйте карту в нём самом."}}, {"@type": "Question", "name": "Почему память работает не на заявленной частоте?", "acceptedAnswer": {"@type": "Answer", "text": "Частоты выше базовых, например 3600 МГц, и заявленные тайминги включаются профилем XMP в BIOS. Без него плата выставляет стандартные значения, это нормальное поведение. Итоговая частота зависит ещё от процессора и материнской платы: если платформа поддерживает максимум 2400 МГц, модуль на 3200 МГц будет работать на 2400. В ноутбуках профиля XMP обычно нет: память работает на штатной частоте устройства."}}, {"@type": "Question", "name": "Идут ли в комплекте с SSD кабели и крепёжный винт?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, в поставку входит только накопитель: без кабелей, винтов и радиатора. Для 2.5\" в настольном ПК нужны кабель SATA для данных и разъём питания SATA от блока питания, чаще всего оба уже есть в корпусе. При установке в ноутбук кабели не нужны. Винт для M.2 поставляется вместе с материнской платой или ноутбуком и обычно уже стоит в стойке возле слота."}}, {"@type": "Question", "name": "Подойдёт ли SSD для PlayStation 5 и PlayStation 4?", "acceptedAnswer": {"@type": "Answer", "text": "Для PS5 берите Q7000MN: это M.2 2280 с интерфейсом PCI-E 4.0 и скоростью чтения до 7000 МБ/с. Sony рекомендует для консоли накопители от 5500 МБ/с, поэтому Q4000MN (до 4000 МБ/с) для неё не советуем. Радиатор обязателен: консоль нагружает диск постоянно, без охлаждения он сбрасывает скорость. Подойдёт односторонний радиатор высотой до 8 мм, в комплект он не входит. Накопители SATA и PCI-E 3.0 для слота PS5 не подходят. В PS4 на место штатного жёсткого диска ставится накопитель 2.5\" SATA. После замены на консоль нужно заново установить системное программное обеспечение с флешки по инструкции Sony."}}, {"@type": "Question", "name": "Можно ли добавить модуль QOPP к памяти другого производителя?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если совпадают поколение и формат. Система подстроится под частоту и тайминги более медленного модуля. Объёмы могут различаться: например, 8 и 16 ГБ дадут 24 ГБ. Для двухканального режима и предсказуемого результата берите два одинаковых модуля или готовый комплект."}}, {"@type": "Question", "name": "Как подключить флешку к телефону на Android или к iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Android: форматировать накопитель не нужно, телефон увидит его через встроенный файловый менеджер. Для разъёма USB-A нужен переходник OTG, у двусторонней модели с Type-C он не требуется. iPhone 15 и новее, с разъёмом USB-C: накопитель открывается в приложении «Файлы». Для iPhone с разъёмом Lightning нужен адаптер Apple с Lightning на USB для камеры, с обычными переходниками накопитель не определяется. Телефоны читают файловые системы exFAT и FAT32. Накопитель в NTFS телефон не увидит: переформатируйте его на компьютере, заранее сохранив данные."}}, {"@type": "Question", "name": "Компьютер не видит новый SSD. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Новый диск нужно инициализировать: правый клик по кнопке «Пуск» → «Управление дисками» → инициализировать диск и создать том. После этого он появится в проводнике. При установке Windows этого делать не нужно: установщик сам видит чистый диск. Если диска нет и в BIOS, проверьте посадку в слоте, кабель и порт, а для M.2 ещё и тип слота: SATA или NVMe. Не помогло? Напишите в поддержку."}}, {"@type": "Question", "name": "Почему доступный объём меньше заявленного?", "acceptedAnswer": {"@type": "Answer", "text": "Производители считают гигабайт как 1 000 000 000 байт, а операционная система как 1 073 741 824. Поэтому накопитель на 256 ГБ система показывает как 238 ГБ, на 1 ТБ как 931 ГБ, а карту на 64 ГБ примерно как 59 ГБ. Это норма для любых накопителей любых брендов."}}, {"@type": "Question", "name": "Какая гарантия на продукцию QOPP и что значит «бессрочная»?", "acceptedAnswer": {"@type": "Answer", "text": "На оперативную память гарантия бессрочная: срок обращения не ограничен по времени. На маркетплейсах в карточке может стоять «50 лет»: это технический формат, площадка не принимает бессрочный срок. На SSD гарантия 5 лет или до исчерпания ресурса записи TBW, на флеш-накопители 5 лет, на карты памяти 10 лет. На ноутбук QBOOK 15: 3 года на процессор, накопитель и память и 1 год на остальные компоненты. Полные условия на странице Гарантия."}}, {"@type": "Question", "name": "Телевизор или магнитола не видит флешку или карту. Что проверить?", "acceptedAnswer": {"@type": "Answer", "text": "Файловую систему: многим телевизорам и магнитолам нужен FAT32, exFAT и NTFS они не читают. Накопители больше 32 ГБ Windows в FAT32 штатно не форматирует: проще сделать это в самом телевизоре или магнитоле, если такая функция есть. Сначала сохраните данные. Ещё у старых устройств есть предел объёма накопителя, он указан в инструкции. И проверьте сам файл: телевизор может не поддерживать формат видео."}}, {"@type": "Question", "name": "QOPP это чей бренд и почему на упаковке указан Китай?", "acceptedAnswer": {"@type": "Answer", "text": "QOPP это российский бренд. Мы разрабатываем спецификации, контролируем качество и сами ведём гарантийное обслуживание и поддержку в России. Микросхемы памяти и контроллеры в мире выпускает небольшое число производителей с площадками в Азии, там же собирается продукция. Поэтому страной изготовления указан Китай."}}, {"@type": "Question", "name": "Какой тип памяти в накопителях QOPP и есть ли DRAM-кэш?", "acceptedAnswer": {"@type": "Answer", "text": "Во всех накопителях стоит память 3D NAND TLC (три бита на ячейку). Все модели безбуферные: отдельной микросхемы DRAM-кэша в них нет. Запись ускоряет SLC-кэширование, а накопители NVMe дополнительно используют технологию HMB. Модель контроллера зависит от линейки и партии. Для установки системы, программ, игр и повседневной работы этого достаточно."}}, {"@type": "Question", "name": "Товар не подошёл или не работает. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Если товар не работает, напишите в поддержку: поможем с настройкой, а если случай гарантийный, решим его по гарантии. Сразу назовите модель своего устройства и серийный номер товара. Если товар исправен, но не подошёл к устройству, возврат оформляется там, где вы его покупали, по правилам площадки. Чтобы не ошибиться, до покупки пришлите нам модель устройства: проверим совместимость."}}, {"@type": "Question", "name": "Чем отличаются SATA и NVMe и что выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "У накопителей SATA скорость чтения до 560 МБ/с, это потолок самого интерфейса. В нём работают накопители 2.5\" Q500S и Q600S и модуль M.2 Q600MS. NVMe подключается по шине PCI-E и быстрее в разы: это линейки Q2000MN (PCI-E 3.0, до 3100 МБ/с), Q4000MN (PCI-E 4.0, до 4000 МБ/с) и Q7000MN (PCI-E 4.0, до 7000 МБ/с). Выбор задаёт устройство. Если в нём есть слот M.2 с поддержкой NVMe, берите NVMe: разница заметна при загрузке системы, запуске игр и копировании больших файлов. Если есть только SATA, подойдёт накопитель 2.5\" или M.2 SATA."}}, {"@type": "Question", "name": "Как отличить M.2 SATA от M.2 NVMe и что будет, если перепутать?", "acceptedAnswer": {"@type": "Answer", "text": "По вырезам на контактах. У M.2 SATA их два (ключи B и M), у NVMe один (ключ M). Наш M.2 SATA это модель Q600MS, все остальные M.2 в каталоге NVMe. Если перепутать, накопитель не определится. Многие современные платы и ноутбуки поддерживают в слоте M.2 только NVMe, а старые только SATA. Что умеет ваш слот, написано в характеристиках устройства."}}, {"@type": "Question", "name": "Нужен ли SSD радиатор в компьютере и можно ли снять наклейку?", "acceptedAnswer": {"@type": "Answer", "text": "Накопителям SATA радиатор не нужен. NVMe нагревается только под нагрузкой, при чтении и записи. При обычной вентиляции корпуса радиатор необязателен, но для PCI-E 4.0 под длительной нагрузкой он желателен. Наклейку под радиатор можно снять, но сохраните её: на ней серийный номер, он понадобится при обращении по гарантии."}}, {"@type": "Question", "name": "На сколько хватит ресурса SSD?", "acceptedAnswer": {"@type": "Answer", "text": "Ресурс записи (TBW) зависит от модели и объёма, полная таблица есть на странице Гарантия. Гарантия действует 5 лет или до исчерпания TBW, смотря что наступит раньше. При домашней нагрузке в 20–30 ГБ записи в день ресурса хватает на срок заметно больше гарантийного."}}, {"@type": "Question", "name": "Можно ли использовать SSD во внешнем боксе?", "acceptedAnswer": {"@type": "Answer", "text": "Работать будет: для накопителя 2.5\" подойдёт бокс или переходник SATA → USB, для M.2 нужен бокс под свой тип, SATA или NVMe. Но это внутренние накопители. Скорость и стабильность через бокс зависят от самого бокса и порта USB, поэтому заявленные характеристики мы гарантируем только при прямом подключении."}}, {"@type": "Question", "name": "Есть ли на SSD Windows и как перенести систему со старого диска?", "acceptedAnswer": {"@type": "Answer", "text": "Накопитель поставляется чистым, операционной системы на нём нет. Windows ставится с загрузочной флешки (образ есть на сайте Microsoft), либо систему переносят со старого диска программой для клонирования. Пока системы на диске нет, компьютер с него не загрузится: это не брак."}}, {"@type": "Question", "name": "Можно ли поставить SSD вместо жёсткого диска или вторым диском?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Накопитель 2.5\" имеет тот же размер и разъём SATA, что и жёсткий диск ноутбука, и ставится на его место. В старых ноутбуках с SATA II он тоже работает, со скоростью интерфейса. В настольном ПК SSD можно добавить вторым диском, если есть свободный порт SATA или слот M.2. В ноутбуке второй диск иногда ставят вместо DVD-привода: для этого нужны отдельные салазки, в комплект они не входят."}}, {"@type": "Question", "name": "Подойдёт ли SSD для видеорегистратора системы наблюдения?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если регистратор рассчитан на накопители 2.5\" SATA: SSD ставится на место жёсткого диска и поддерживает циклическую запись. Для автомобильных регистраторов и камер со слотом microSD нужны карты памяти."}}, {"@type": "Question", "name": "Сколько памяти можно поставить в ноутбук и есть ли в нём свободный слот?", "acceptedAnswer": {"@type": "Answer", "text": "Максимальный объём и число слотов задаёт производитель устройства, они указаны в характеристиках модели. У части ноутбуков память распаяна на плате, а свободный слот один или его нет. Даже в пределах одной модели конфигурации различаются, поэтому смотрите полное название модификации на наклейке снизу. Пришлите его в поддержку, и мы подскажем, что можно установить."}}, {"@type": "Question", "name": "Чем SO-DIMM отличается от UDIMM?", "acceptedAnswer": {"@type": "Answer", "text": "SO-DIMM это короткий модуль для ноутбуков, моноблоков и мини-ПК. UDIMM (его же называют DIMM) это длинный модуль для настольных компьютеров. Они разного размера и не взаимозаменяемы. В каталоге память разделена так же: для ноутбука и для персонального компьютера."}}, {"@type": "Question", "name": "Подойдёт ли DDR3 в ноутбук, где стоит DDR3L?", "acceptedAnswer": {"@type": "Answer", "text": "Модули QOPP DDR3 SO-DIMM работают в ноутбуках с памятью DDR3L. Если сомневаетесь в своей модели, напишите в поддержку её точное название, мы проверим."}}, {"@type": "Question", "name": "Одна планка или комплект из двух: что выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "Два модуля работают в двухканальном режиме: он быстрее одного модуля того же общего объёма, особенно на встроенной графике. Комплекты QOPP (в названии K2) это два одинаковых модуля в одной упаковке. Остальные позиции это одиночные модули. Если в устройстве один слот, берите один модуль нужного объёма."}}, {"@type": "Question", "name": "Как узнать производителя чипов, ранги и тайминги модуля?", "acceptedAnswer": {"@type": "Answer", "text": "В модулях стоят чипы Samsung, SK Hynix или Micron, производитель зависит от партии. Что именно в вашем модуле, покажет бесплатная программа CPU-Z на вкладке SPD: производитель чипов, число рангов, частоты, тайминги и профили XMP для каждого слота."}}, {"@type": "Question", "name": "Станет ли компьютер быстрее, если добавить памяти?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если памяти не хватало: система перестаёт сбрасывать данные на диск, вкладки и программы переключаются без задержек. Проверить просто: откройте диспетчер задач под обычной нагрузкой. Если память занята на 80–90%, добавка даст заметный эффект. Если занята наполовину, скорость ограничивает процессор или диск."}}, {"@type": "Question", "name": "Подойдёт ли память QOPP для MacBook и iMac?", "acceptedAnswer": {"@type": "Answer", "text": "Совместимость с техникой Apple мы не гарантируем: у неё особые требования к модулям, а в современных моделях память распаяна и не меняется. В старых MacBook и iMac на процессорах Intel модули подходящего поколения часто работают, но проверить это заранее нельзя. Если важна уверенность, выбирайте память из списка совместимости Apple."}}, {"@type": "Question", "name": "Действует ли гарантия при разгоне памяти?", "acceptedAnswer": {"@type": "Answer", "text": "Включение штатного профиля XMP разгоном не считается. Если модуль вышел из строя из-за ручного разгона с повышением напряжения, это не гарантийный случай. Во всём остальном гарантия действует без оговорок."}}, {"@type": "Question", "name": "Подойдёт ли карта к телефону, планшету или игровой приставке?", "acceptedAnswer": {"@type": "Answer", "text": "Карты QOPP это стандартные microSD, они работают в любом устройстве со слотом microSD: телефонах и планшетах на Android, Nintendo Switch, Steam Deck, камерах, дронах. Ограничение одно: максимальный объём, который поддерживает само устройство, он указан в его характеристиках. В PlayStation слота для карт памяти нет."}}, {"@type": "Question", "name": "Что означают U3, V30, A1 и A2 на карте?", "acceptedAnswer": {"@type": "Answer", "text": "U3 и V30 это гарантированная минимальная скорость записи 30 МБ/с, она нужна для видео 4K. A1 и A2 это классы для приложений: скорость работы с мелкими файлами, важна для телефона и игровых консолей. A2 быстрее A1."}}, {"@type": "Question", "name": "Чем отличаются линейки BASE, RUSH и RUSH+?", "acceptedAnswer": {"@type": "Answer", "text": "BASE: класс U1 Class 10, объёмы 32, 64 и 128 ГБ. Для телефона и повседневного хранения: фото, музыка, документы. RUSH: класс A1 U3 V30, объёмы от 32 до 256 ГБ. Для видеорегистраторов, камер и съёмки 4K. RUSH+: класс A2 U3 V30, объёмы от 128 до 512 ГБ. Для телефонов, планшетов и игровых консолей, где важна скорость работы приложений."}}, {"@type": "Question", "name": "Устройство просит отформатировать карту или пишет, что формат не поддерживается. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Карты на 32 ГБ поставляются в файловой системе FAT32, карты от 64 ГБ в exFAT. Если устройству нужна другая, отформатируйте карту в его меню. Если устройство не справляется само, отформатируйте карту на компьютере в ту систему, которую оно требует (она указана в инструкции), и повторите. Форматирование удаляет данные: сначала сохраните их."}}, {"@type": "Question", "name": "Камера или регистратор пишет «медленная карта». Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала сверьте класс: для 4K устройству нужна карта U3 V30, это линейки RUSH и RUSH+. Затем отформатируйте карту в самом устройстве: часто сообщение после этого пропадает. Если карта нужного класса, а сообщение осталось, напишите в поддержку: на карты действует гарантия 10 лет, проверим и заменим."}}, {"@type": "Question", "name": "Карта защищена от записи. Как снять защиту?", "acceptedAnswer": {"@type": "Answer", "text": "Если карта стоит в адаптере SD, проверьте ползунок на его боку: в положении Lock запись запрещена, сдвиньте его в сторону контактов. Если ползунок в порядке, а записать и отформатировать карту не удаётся ни на одном устройстве, это признак неисправности: напишите в поддержку."}}, {"@type": "Question", "name": "Флешка не принимает файлы больше 4 ГБ. Почему?", "acceptedAnswer": {"@type": "Answer", "text": "Это ограничение файловой системы FAT32: её используют ради совместимости с телевизорами и магнитолами. Переформатируйте накопитель в exFAT, заранее сохранив данные: форматирование их удалит. exFAT понимают компьютеры и телефоны. NTFS подойдёт, только если накопитель работает с компьютерами на Windows."}}, {"@type": "Question", "name": "Какие флеш-накопители есть у QOPP и чем они отличаются?", "acceptedAnswer": {"@type": "Answer", "text": "Моделей две, обе с интерфейсом USB 3.2. Первая: металлический накопитель с разъёмом USB-A и кольцом для ключей, объёмы 32, 64 и 128 ГБ. Вторая: двусторонний накопитель с разъёмами USB-A и Type-C, объёмы от 32 до 256 ГБ. Он подключается и к компьютеру, и к телефону без переходника."}}, {"@type": "Question", "name": "Почему скорость копирования ниже заявленной?", "acceptedAnswer": {"@type": "Answer", "text": "Максимальная скорость в характеристиках относится к чтению, запись всегда медленнее: например, двусторонняя модель читает до 140 МБ/с и записывает до 70 МБ/с. Вторая причина это порт. В USB 2.0 (обычно он чёрного цвета) скорость не поднимется выше 30–35 МБ/с, полная доступна в портах USB 3.0 и новее, они чаще синие. Много мелких файлов копируются медленнее одного большого."}}, {"@type": "Question", "name": "Можно ли записывать видео с регистратора или телефона сразу на флешку?", "acceptedAnswer": {"@type": "Answer", "text": "С регистратора: только если он поддерживает запись на внешний USB-накопитель. Большинство регистраторов пишет на карту microSD. С телефона: штатная камера почти всегда сохраняет видео во внутреннюю память, а на флешку файлы переносят после съёмки. Прямую запись на внешний накопитель поддерживают отдельные модели, например iPhone 15 Pro и новее в режиме ProRes."}}, {"@type": "Question", "name": "Для каких задач подходит QBOOK 15 и потянет ли он игры?", "acceptedAnswer": {"@type": "Answer", "text": "QBOOK 15 рассчитан на работу, учёбу и повседневные задачи: документы, браузер, видео, видеосвязь. Нетребовательные игры вроде Minecraft и Roblox идут на встроенной графике, The Sims 4 на низких настройках. Для современных требовательных игр ноутбук не предназначен."}}, {"@type": "Question", "name": "Можно ли заряжать QBOOK 15 через Type-C?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, ноутбук заряжается только от блока питания с круглым штекером, он идёт в комплекте. Если блок нужно заменить, напишите в поддержку: подскажем параметры."}}, {"@type": "Question", "name": "Почему в QBOOK 15 диск показывает меньше заявленного или разбит на части?", "acceptedAnswer": {"@type": "Answer", "text": "Накопитель может быть разделён на два раздела, например системный C: и D: для данных. В сумме они дают заявленный объём. Часть места занимают Windows и программы, а сама система считает гигабайты иначе, чем производители: об этом в ответе про доступный объём."}}, {"@type": "Question", "name": "Обязательно ли входить по отпечатку пальца и в учётную запись Microsoft?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Вместо отпечатка можно настроить вход по паролю или ПИН-коду. Входить в учётную запись Microsoft для работы тоже необязательно."}}, {"@type": "Question", "name": "Как обратиться по гарантии?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите в поддержку, назовите серийный номер и опишите, что случилось. Приложите чек или другой документ с датой покупки. Если его нет, срок гарантии считается от даты изготовления товара. Дальше мы подскажем, как отправить товар: доставку до сервисного центра по гарантийному случаю оплачиваем мы. Перед отправкой сохраните важные данные, при замене они не переносятся."}}, {"@type": "Question", "name": "В каких случаях гарантия не действует?", "acceptedAnswer": {"@type": "Answer", "text": "Гарантия покрывает производственные дефекты при обычном использовании. Она не действует, если товар вскрывали или ремонтировали самостоятельно, если он повреждён механически (изгиб, трещины, следы удара или воды), если наклейка с серийным номером утрачена, а также при повреждении из-за скачков питания, статического электричества или ручного разгона. Полный список на странице Гарантия."}}, {"@type": "Question", "name": "Как проходит замена и сохраняется ли гарантия после неё?", "acceptedAnswer": {"@type": "Answer", "text": "Если дефект производственный, мы ремонтируем товар или меняем его на такой же либо равноценный по характеристикам: точно той же модели на складе может не быть. На заменённый товар действует остаток первоначальной гарантии или 90 дней, смотря что дольше."}}, {"@type": "Question", "name": "Где найти серийный номер?", "acceptedAnswer": {"@type": "Answer", "text": "На наклейке самого изделия: у SSD и модулей памяти она на корпусе, у карт и флеш-накопителей номер указан на упаковке. Сохраняйте наклейку и упаковку, номер нужен при обращении по гарантии."}}, {"@type": "Question", "name": "Где покупать, чтобы товар был оригинальным?", "acceptedAnswer": {"@type": "Answer", "text": "В официальном магазине бренда и в магазинах QOPP на Ozon, Wildberries и Яндекс Маркете: ссылки собраны на странице Где купить. Цены на площадках могут различаться: на них влияют комиссии, акции и логистика самих маркетплейсов. Компаниям и оптовым покупателям сюда: Сотрудничество."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как понять, подойдёт ли память к моему ноутбуку или ПК?", "acceptedAnswer": {"@type": "Answer", "text": "Совпасть должны поколение (DDR3, DDR4 или DDR5) и формат: SO-DIMM для ноутбука, UDIMM для настольного ПК. Поколения физически несовместимы: ключ на плате стоит в разных местах, модуль просто не встанет в чужой слот. Поколение и формат видны в диспетчере задач Windows на вкладке «Производительность» → «Память» или в бесплатной программе CPU-Z. Если частота модуля выше той, что поддерживает устройство, память заработает на частоте устройства. Не уверены? Пройдите подбор за минуту или напишите в поддержку точную модель устройства."}}, {"@type": "Question", "name": "Как понять, подойдёт ли SSD к моему ноутбуку или ПК?", "acceptedAnswer": {"@type": "Answer", "text": "Накопитель 2.5\" встанет в любой ноутбук или ПК с отсеком 2.5\" и портом SATA, его толщина 7 мм. Для M.2 важен тип слота: SATA или NVMe. Разъёмы похожи, но не взаимозаменяемы, тип слота указан в характеристиках ноутбука или материнской платы. NVMe PCI-E 4.0 работает и в слоте PCI-E 3.0: совместимость полная, скорость будет ограничена возможностями слота. Длина наших M.2 80 мм (типоразмер 2280): проверьте, что в устройстве есть место под эту длину."}}, {"@type": "Question", "name": "Какая карта памяти нужна для видеорегистратора, камеры и съёмки 4K?", "acceptedAnswer": {"@type": "Answer", "text": "Класс U3 V30: он гарантирует запись не ниже 30 МБ/с без провалов, этого хватает для 4K. Такой класс у линеек RUSH и RUSH+, они рассчитаны на постоянную циклическую перезапись, как в видеорегистраторе или камере наблюдения. Проверьте максимальный объём карты, который поддерживает устройство, и перед первым использованием отформатируйте карту в нём самом."}}, {"@type": "Question", "name": "Почему память работает не на заявленной частоте?", "acceptedAnswer": {"@type": "Answer", "text": "Частоты выше базовых, например 3600 МГц, и заявленные тайминги включаются профилем XMP в BIOS. Без него плата выставляет стандартные значения, это нормальное поведение. Итоговая частота зависит ещё от процессора и материнской платы: если платформа поддерживает максимум 2400 МГц, модуль на 3200 МГц будет работать на 2400. В ноутбуках профиля XMP обычно нет: память работает на штатной частоте устройства."}}, {"@type": "Question", "name": "Идут ли в комплекте с SSD кабели и крепёжный винт?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, в поставку входит только накопитель: без кабелей, винтов и радиатора. Для 2.5\" в настольном ПК нужны кабель SATA для данных и разъём питания SATA от блока питания, чаще всего оба уже есть в корпусе. При установке в ноутбук кабели не нужны. Винт для M.2 поставляется вместе с материнской платой или ноутбуком и обычно уже стоит в стойке возле слота."}}, {"@type": "Question", "name": "Подойдёт ли SSD для PlayStation 5 и PlayStation 4?", "acceptedAnswer": {"@type": "Answer", "text": "Для PS5 берите Q7000MN: это M.2 2280 с интерфейсом PCI-E 4.0 и скоростью чтения до 7000 МБ/с. Sony рекомендует для консоли накопители от 5500 МБ/с, поэтому Q4000MN (до 4000 МБ/с) для неё не советуем. Радиатор обязателен: консоль нагружает диск постоянно, без охлаждения он сбрасывает скорость. Подойдёт односторонний радиатор высотой до 8 мм, в комплект он не входит. Накопители SATA и PCI-E 3.0 для слота PS5 не подходят. В PS4 на место штатного жёсткого диска ставится накопитель 2.5\" SATA. После замены на консоль нужно заново установить системное программное обеспечение с флешки по инструкции Sony."}}, {"@type": "Question", "name": "Можно ли добавить модуль QOPP к памяти другого производителя?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если совпадают поколение и формат. Система подстроится под частоту и тайминги более медленного модуля. Объёмы могут различаться: например, 8 и 16 ГБ дадут 24 ГБ. Для двухканального режима и предсказуемого результата берите два одинаковых модуля или готовый комплект."}}, {"@type": "Question", "name": "Как подключить флешку к телефону на Android или к iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Android: форматировать накопитель не нужно, телефон увидит его через встроенный файловый менеджер. Для разъёма USB-A нужен переходник OTG, у двусторонней модели с Type-C он не требуется. iPhone 15 и новее, с разъёмом USB-C: накопитель открывается в приложении «Файлы». Для iPhone с разъёмом Lightning нужен адаптер Apple с Lightning на USB для камеры, с обычными переходниками накопитель не определяется. Телефоны читают файловые системы exFAT и FAT32. Накопитель в NTFS телефон не увидит: переформатируйте его на компьютере, заранее сохранив данные."}}, {"@type": "Question", "name": "Компьютер не видит новый SSD. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Новый диск нужно инициализировать: правый клик по кнопке «Пуск» → «Управление дисками» → инициализировать диск и создать том. После этого он появится в проводнике. При установке Windows этого делать не нужно: установщик сам видит чистый диск. Если диска нет и в BIOS, проверьте посадку в слоте, кабель и порт, а для M.2 ещё и тип слота: SATA или NVMe. Не помогло? Напишите в поддержку."}}, {"@type": "Question", "name": "Почему доступный объём меньше заявленного?", "acceptedAnswer": {"@type": "Answer", "text": "Производители считают гигабайт как 1 000 000 000 байт, а операционная система как 1 073 741 824. Поэтому накопитель на 256 ГБ система показывает как 238 ГБ, на 1 ТБ как 931 ГБ, а карту на 64 ГБ примерно как 59 ГБ. Это норма для любых накопителей любых брендов."}}, {"@type": "Question", "name": "Какая гарантия на продукцию QOPP и что значит «бессрочная»?", "acceptedAnswer": {"@type": "Answer", "text": "На оперативную память гарантия бессрочная: срок обращения не ограничен по времени. На маркетплейсах в карточке может стоять «50 лет»: это технический формат, площадка не принимает бессрочный срок. На SSD гарантия 5 лет или до исчерпания ресурса записи TBW, на флеш-накопители 5 лет, на карты памяти 10 лет. На ноутбук QBOOK 15: 3 года на процессор, накопитель и память и 1 год на остальные компоненты. Полные условия на странице Гарантия."}}, {"@type": "Question", "name": "Телевизор или магнитола не видит флешку или карту. Что проверить?", "acceptedAnswer": {"@type": "Answer", "text": "Файловую систему: многим телевизорам и магнитолам нужен FAT32, exFAT и NTFS они не читают. Накопители больше 32 ГБ Windows в FAT32 штатно не форматирует: проще сделать это в самом телевизоре или магнитоле, если такая функция есть. Сначала сохраните данные. Ещё у старых устройств есть предел объёма накопителя, он указан в инструкции. И проверьте сам файл: телевизор может не поддерживать формат видео."}}, {"@type": "Question", "name": "QOPP это чей бренд и почему на упаковке указан Китай?", "acceptedAnswer": {"@type": "Answer", "text": "QOPP это российский бренд. Мы разрабатываем спецификации, контролируем качество и сами ведём гарантийное обслуживание и поддержку в России. Микросхемы памяти и контроллеры в мире выпускает небольшое число производителей с площадками в Азии, там же собирается продукция. Поэтому страной изготовления указан Китай."}}, {"@type": "Question", "name": "Какой тип памяти в накопителях QOPP и есть ли DRAM-кэш?", "acceptedAnswer": {"@type": "Answer", "text": "Во всех накопителях стоит память 3D NAND TLC (три бита на ячейку). Все модели безбуферные: отдельной микросхемы DRAM-кэша в них нет. Запись ускоряет SLC-кэширование, а накопители NVMe дополнительно используют технологию HMB. Модель контроллера зависит от линейки и партии. Для установки системы, программ, игр и повседневной работы этого достаточно."}}, {"@type": "Question", "name": "Товар не подошёл или не работает. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Если товар не работает, напишите в поддержку: поможем с настройкой, а если случай гарантийный, решим его по гарантии. Сразу назовите модель своего устройства и серийный номер товара. Если товар исправен, но не подошёл к устройству, возврат оформляется там, где вы его покупали, по правилам площадки. Чтобы не ошибиться, до покупки пришлите нам модель устройства: проверим совместимость."}}, {"@type": "Question", "name": "Чем отличаются SATA и NVMe и что выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "У накопителей SATA скорость чтения до 560 МБ/с, это потолок самого интерфейса. В нём работают накопители 2.5\" Q500S и Q600S и модуль M.2 Q600MS. NVMe подключается по шине PCI-E и быстрее в разы: это линейки Q2000MN (PCI-E 3.0, до 3100 МБ/с), Q4000MN (PCI-E 4.0, до 4000 МБ/с) и Q7000MN (PCI-E 4.0, до 7000 МБ/с). Выбор задаёт устройство. Если в нём есть слот M.2 с поддержкой NVMe, берите NVMe: разница заметна при загрузке системы, запуске игр и копировании больших файлов. Если есть только SATA, подойдёт накопитель 2.5\" или M.2 SATA."}}, {"@type": "Question", "name": "Как отличить M.2 SATA от M.2 NVMe и что будет, если перепутать?", "acceptedAnswer": {"@type": "Answer", "text": "По вырезам на контактах. У M.2 SATA их два (ключи B и M), у NVMe один (ключ M). Наш M.2 SATA это модель Q600MS, все остальные M.2 в каталоге NVMe. Если перепутать, накопитель не определится. Многие современные платы и ноутбуки поддерживают в слоте M.2 только NVMe, а старые только SATA. Что умеет ваш слот, написано в характеристиках устройства."}}, {"@type": "Question", "name": "Нужен ли SSD радиатор в компьютере и можно ли снять наклейку?", "acceptedAnswer": {"@type": "Answer", "text": "Накопителям SATA радиатор не нужен. NVMe нагревается только под нагрузкой, при чтении и записи. При обычной вентиляции корпуса радиатор необязателен, но для PCI-E 4.0 под длительной нагрузкой он желателен. Наклейку под радиатор можно снять, но сохраните её: на ней серийный номер, он понадобится при обращении по гарантии."}}, {"@type": "Question", "name": "На сколько хватит ресурса SSD?", "acceptedAnswer": {"@type": "Answer", "text": "Ресурс записи (TBW) зависит от модели и объёма, полная таблица есть на странице Гарантия. Гарантия действует 5 лет или до исчерпания TBW, смотря что наступит раньше. При домашней нагрузке в 20–30 ГБ записи в день ресурса хватает на срок заметно больше гарантийного."}}, {"@type": "Question", "name": "Можно ли использовать SSD во внешнем боксе?", "acceptedAnswer": {"@type": "Answer", "text": "Работать будет: для накопителя 2.5\" подойдёт бокс или переходник SATA → USB, для M.2 нужен бокс под свой тип, SATA или NVMe. Но это внутренние накопители. Скорость и стабильность через бокс зависят от самого бокса и порта USB, поэтому заявленные характеристики мы гарантируем только при прямом подключении."}}, {"@type": "Question", "name": "Есть ли на SSD Windows и как перенести систему со старого диска?", "acceptedAnswer": {"@type": "Answer", "text": "Накопитель поставляется чистым, операционной системы на нём нет. Windows ставится с загрузочной флешки (образ есть на сайте Microsoft), либо систему переносят со старого диска программой для клонирования. Пока системы на диске нет, компьютер с него не загрузится: это не брак."}}, {"@type": "Question", "name": "Можно ли поставить SSD вместо жёсткого диска или вторым диском?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Накопитель 2.5\" имеет тот же размер и разъём SATA, что и жёсткий диск ноутбука, и ставится на его место. В старых ноутбуках с SATA II он тоже работает, со скоростью интерфейса. В настольном ПК SSD можно добавить вторым диском, если есть свободный порт SATA или слот M.2. В ноутбуке второй диск иногда ставят вместо DVD-привода: для этого нужны отдельные салазки, в комплект они не входят."}}, {"@type": "Question", "name": "Подойдёт ли SSD для видеорегистратора системы наблюдения?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если регистратор рассчитан на накопители 2.5\" SATA: SSD ставится на место жёсткого диска и поддерживает циклическую запись. Для автомобильных регистраторов и камер со слотом microSD нужны карты памяти."}}, {"@type": "Question", "name": "Сколько памяти можно поставить в ноутбук и есть ли в нём свободный слот?", "acceptedAnswer": {"@type": "Answer", "text": "Максимальный объём и число слотов задаёт производитель устройства, они указаны в характеристиках модели. У части ноутбуков память распаяна на плате, а свободный слот один или его нет. Даже в пределах одной модели конфигурации различаются, поэтому смотрите полное название модификации на наклейке снизу. Пришлите его в поддержку, и мы подскажем, что можно установить."}}, {"@type": "Question", "name": "Чем SO-DIMM отличается от UDIMM?", "acceptedAnswer": {"@type": "Answer", "text": "SO-DIMM это короткий модуль для ноутбуков, моноблоков и мини-ПК. UDIMM (его же называют DIMM) это длинный модуль для настольных компьютеров. Они разного размера и не взаимозаменяемы. В каталоге память разделена так же: для ноутбука и для персонального компьютера."}}, {"@type": "Question", "name": "Подойдёт ли DDR3 в ноутбук, где стоит DDR3L?", "acceptedAnswer": {"@type": "Answer", "text": "Модули QOPP DDR3 SO-DIMM работают в ноутбуках с памятью DDR3L. Если сомневаетесь в своей модели, напишите в поддержку её точное название, мы проверим."}}, {"@type": "Question", "name": "Одна планка или комплект из двух: что выбрать?", "acceptedAnswer": {"@type": "Answer", "text": "Два модуля работают в двухканальном режиме: он быстрее одного модуля того же общего объёма, особенно на встроенной графике. Комплекты QOPP (в названии K2) это два одинаковых модуля в одной упаковке. Остальные позиции это одиночные модули. Если в устройстве один слот, берите один модуль нужного объёма."}}, {"@type": "Question", "name": "Как узнать производителя чипов, ранги и тайминги модуля?", "acceptedAnswer": {"@type": "Answer", "text": "В модулях стоят чипы Samsung, SK Hynix или Micron, производитель зависит от партии. Что именно в вашем модуле, покажет бесплатная программа CPU-Z на вкладке SPD: производитель чипов, число рангов, частоты, тайминги и профили XMP для каждого слота."}}, {"@type": "Question", "name": "Станет ли компьютер быстрее, если добавить памяти?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если памяти не хватало: система перестаёт сбрасывать данные на диск, вкладки и программы переключаются без задержек. Проверить просто: откройте диспетчер задач под обычной нагрузкой. Если память занята на 80–90%, добавка даст заметный эффект. Если занята наполовину, скорость ограничивает процессор или диск."}}, {"@type": "Question", "name": "Подойдёт ли память QOPP для MacBook и iMac?", "acceptedAnswer": {"@type": "Answer", "text": "Совместимость с техникой Apple мы не гарантируем: у неё особые требования к модулям, а в современных моделях память распаяна и не меняется. В старых MacBook и iMac на процессорах Intel модули подходящего поколения часто работают, но проверить это заранее нельзя. Если важна уверенность, выбирайте память из списка совместимости Apple."}}, {"@type": "Question", "name": "Действует ли гарантия при разгоне памяти?", "acceptedAnswer": {"@type": "Answer", "text": "Включение штатного профиля XMP разгоном не считается. Если модуль вышел из строя из-за ручного разгона с повышением напряжения, это не гарантийный случай. Во всём остальном гарантия действует без оговорок."}}, {"@type": "Question", "name": "Подойдёт ли карта к телефону, планшету или игровой приставке?", "acceptedAnswer": {"@type": "Answer", "text": "Карты QOPP это стандартные microSD, они работают в любом устройстве со слотом microSD: телефонах и планшетах на Android, Nintendo Switch, Steam Deck, камерах, дронах. Ограничение одно: максимальный объём, который поддерживает само устройство, он указан в его характеристиках. В PlayStation слота для карт памяти нет."}}, {"@type": "Question", "name": "Что означают U3, V30, A1 и A2 на карте?", "acceptedAnswer": {"@type": "Answer", "text": "U3 и V30 это гарантированная минимальная скорость записи 30 МБ/с, она нужна для видео 4K. A1 и A2 это классы для приложений: скорость работы с мелкими файлами, важна для телефона и игровых консолей. A2 быстрее A1."}}, {"@type": "Question", "name": "Чем отличаются линейки BASE, RUSH и RUSH+?", "acceptedAnswer": {"@type": "Answer", "text": "BASE: класс U1 Class 10, объёмы 32, 64 и 128 ГБ. Для телефона и повседневного хранения: фото, музыка, документы. RUSH: класс A1 U3 V30, объёмы от 32 до 256 ГБ. Для видеорегистраторов, камер и съёмки 4K. RUSH+: класс A2 U3 V30, объёмы от 128 до 512 ГБ. Для телефонов, планшетов и игровых консолей, где важна скорость работы приложений."}}, {"@type": "Question", "name": "Устройство просит отформатировать карту или пишет, что формат не поддерживается. Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Карты на 32 ГБ поставляются в файловой системе FAT32, карты от 64 ГБ в exFAT. Если устройству нужна другая, отформатируйте карту в его меню. Если устройство не справляется само, отформатируйте карту на компьютере в ту систему, которую оно требует (она указана в инструкции), и повторите. Форматирование удаляет данные: сначала сохраните их."}}, {"@type": "Question", "name": "Камера или регистратор пишет «медленная карта». Что делать?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала сверьте класс: для 4K устройству нужна карта U3 V30, это линейки RUSH и RUSH+. Затем отформатируйте карту в самом устройстве: часто сообщение после этого пропадает. Если карта нужного класса, а сообщение осталось, напишите в поддержку: на карты действует гарантия 10 лет, проверим и заменим."}}, {"@type": "Question", "name": "Карта защищена от записи. Как снять защиту?", "acceptedAnswer": {"@type": "Answer", "text": "Если карта стоит в адаптере SD, проверьте ползунок на его боку: в положении Lock запись запрещена, сдвиньте его в сторону контактов. Если ползунок в порядке, а записать и отформатировать карту не удаётся ни на одном устройстве, это признак неисправности: напишите в поддержку."}}, {"@type": "Question", "name": "Флешка не принимает файлы больше 4 ГБ. Почему?", "acceptedAnswer": {"@type": "Answer", "text": "Это ограничение файловой системы FAT32: её используют ради совместимости с телевизорами и магнитолами. Переформатируйте накопитель в exFAT, заранее сохранив данные: форматирование их удалит. exFAT понимают компьютеры и телефоны. NTFS подойдёт, только если накопитель работает с компьютерами на Windows."}}, {"@type": "Question", "name": "Какие флеш-накопители есть у QOPP и чем они отличаются?", "acceptedAnswer": {"@type": "Answer", "text": "Модель Q120FL с разъёмом USB-A и кольцом для ключей поддерживает USB 3.1 Gen 1. Доступны объёмы 32, 64 и 128 ГБ. У моделей USB 3.2 BIG и USB 3.2 SMALL два разъёма — USB-A и USB Type-C. Обе поддерживают USB 3.2 Gen 1 и выпускаются в объёмах от 32 до 256 ГБ."}}, {"@type": "Question", "name": "Почему скорость копирования ниже заявленной?", "acceptedAnswer": {"@type": "Answer", "text": "Максимальная скорость в характеристиках относится к чтению, запись всегда медленнее: например, двусторонняя модель читает до 140 МБ/с и записывает до 70 МБ/с. Вторая причина это порт. В USB 2.0 (обычно он чёрного цвета) скорость не поднимется выше 30–35 МБ/с, полная доступна в портах USB 3.0 и новее, они чаще синие. Много мелких файлов копируются медленнее одного большого."}}, {"@type": "Question", "name": "Можно ли записывать видео с регистратора или телефона сразу на флешку?", "acceptedAnswer": {"@type": "Answer", "text": "С регистратора: только если он поддерживает запись на внешний USB-накопитель. Большинство регистраторов пишет на карту microSD. С телефона: штатная камера почти всегда сохраняет видео во внутреннюю память, а на флешку файлы переносят после съёмки. Прямую запись на внешний накопитель поддерживают отдельные модели, например iPhone 15 Pro и новее в режиме ProRes."}}, {"@type": "Question", "name": "Для каких задач подходит QBOOK 15 и потянет ли он игры?", "acceptedAnswer": {"@type": "Answer", "text": "QBOOK 15 рассчитан на работу, учёбу и повседневные задачи: документы, браузер, видео, видеосвязь. Нетребовательные игры вроде Minecraft и Roblox идут на встроенной графике, The Sims 4 на низких настройках. Для современных требовательных игр ноутбук не предназначен."}}, {"@type": "Question", "name": "Можно ли заряжать QBOOK 15 через Type-C?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, ноутбук заряжается только от блока питания с круглым штекером, он идёт в комплекте. Если блок нужно заменить, напишите в поддержку: подскажем параметры."}}, {"@type": "Question", "name": "Почему в QBOOK 15 диск показывает меньше заявленного или разбит на части?", "acceptedAnswer": {"@type": "Answer", "text": "Накопитель может быть разделён на два раздела, например системный C: и D: для данных. В сумме они дают заявленный объём. Часть места занимают Windows и программы, а сама система считает гигабайты иначе, чем производители: об этом в ответе про доступный объём."}}, {"@type": "Question", "name": "Обязательно ли входить по отпечатку пальца и в учётную запись Microsoft?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Вместо отпечатка можно настроить вход по паролю или ПИН-коду. Входить в учётную запись Microsoft для работы тоже необязательно."}}, {"@type": "Question", "name": "Как обратиться по гарантии?", "acceptedAnswer": {"@type": "Answer", "text": "Напишите в поддержку, назовите серийный номер и опишите, что случилось. Приложите чек или другой документ с датой покупки. Если его нет, срок гарантии считается от даты изготовления товара. Дальше мы подскажем, как отправить товар: доставку до сервисного центра по гарантийному случаю оплачиваем мы. Перед отправкой сохраните важные данные, при замене они не переносятся."}}, {"@type": "Question", "name": "В каких случаях гарантия не действует?", "acceptedAnswer": {"@type": "Answer", "text": "Гарантия покрывает производственные дефекты при обычном использовании. Она не действует, если товар вскрывали или ремонтировали самостоятельно, если он повреждён механически (изгиб, трещины, следы удара или воды), если наклейка с серийным номером утрачена, а также при повреждении из-за скачков питания, статического электричества или ручного разгона. Полный список на странице Гарантия."}}, {"@type": "Question", "name": "Как проходит замена и сохраняется ли гарантия после неё?", "acceptedAnswer": {"@type": "Answer", "text": "Если дефект производственный, мы ремонтируем товар или меняем его на такой же либо равноценный по характеристикам: точно той же модели на складе может не быть. На заменённый товар действует остаток первоначальной гарантии или 90 дней, смотря что дольше."}}, {"@type": "Question", "name": "Где найти серийный номер?", "acceptedAnswer": {"@type": "Answer", "text": "На наклейке самого изделия: у SSD и модулей памяти она на корпусе, у карт и флеш-накопителей номер указан на упаковке. Сохраняйте наклейку и упаковку, номер нужен при обращении по гарантии."}}, {"@type": "Question", "name": "Где покупать, чтобы товар был оригинальным?", "acceptedAnswer": {"@type": "Answer", "text": "В официальном магазине бренда и в магазинах QOPP на Ozon, Wildberries и Яндекс Маркете: ссылки собраны на странице Где купить. Цены на площадках могут различаться: на них влияют комиссии, акции и логистика самих маркетплейсов. Компаниям и оптовым покупателям сюда: Сотрудничество."}}]}</script>
 
 <footer id="footer" class="site-footer">
   <div class="foot-grid">
@@ -1389,7 +1557,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <a class="fl" href="ram.html">Оперативная память</a>
       <a class="fl" href="microsd.html">Карты памяти</a>
       <a class="fl" href="usb.html">Флеш-накопители</a>
-      <a class="fl" href="notebooks.html">Ноутбуки</a>
+      <a class="fl" href="qbook-product.html">Ноутбуки</a>
     </div>
     <div class="foot-col">
       <h3>Покупателю</h3>
@@ -1525,21 +1693,53 @@ if(menuBtn&&mmenu){
   },{passive:true});
 }
 
-/* каталог: наведение на десктопе, гармошка на мобайле */
-function hoverDrop(tid,did){
-  const t=document.getElementById(tid),d=document.getElementById(did);
-  if(!t||!d||!matchMedia('(min-width:721px) and (hover:hover)').matches)return;
-  let closeT=null;
-  const open=()=>{clearTimeout(closeT);d.classList.add('open')};
-  const close=()=>{closeT=setTimeout(()=>d.classList.remove('open'),160)};
-  t.addEventListener('mouseenter',open);
-  t.addEventListener('mouseleave',close);
-  d.addEventListener('mouseenter',open);
-  d.addEventListener('mouseleave',close);
-  addEventListener('scroll',()=>{if(d.classList.contains('open'))close()},{passive:true});
-}
-hoverDrop('mi-catalog','cat-drop');
-hoverDrop('mi-contacts','contact-drop');
+/* Общие списки для мыши и клавиатуры. Enter на «Каталог» остаётся прямым переходом. */
+(()=>{
+  const desktop=matchMedia('(min-width:861px) and (hover:hover)');
+  let active, timer;
+  function close(){
+    clearTimeout(timer);
+    if(!active)return;
+    active.panel.classList.remove('open');
+    active.trigger.setAttribute('aria-expanded','false');
+    active=null;
+  }
+  function outside(e){
+    if(active&&!active.trigger.contains(e.target)&&!active.panel.contains(e.target))close();
+  }
+  for(const trigger of document.querySelectorAll('.menu-pill [aria-controls]')){
+    const panel=document.getElementById(trigger.getAttribute('aria-controls'));
+    function open(focus=false){
+      if(!desktop.matches)return;
+      clearTimeout(timer);
+      if(active?.panel!==panel){
+        close();
+        active={trigger,panel};
+        trigger.setAttribute('aria-expanded','true');
+        panel.classList.add('open');
+        panel.scrollTop=0;
+      }
+      if(focus)panel.querySelector('a').focus({preventScroll:true});
+    }
+    for(const node of [trigger,panel]){
+      node.addEventListener('mouseenter',()=>open());
+      node.addEventListener('mouseleave',()=>{
+        if(active?.panel===panel&&!panel.contains(document.activeElement))timer=setTimeout(close,180);
+      });
+    }
+    trigger.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'){e.preventDefault();open(true)}
+    });
+    if(trigger.tagName==='BUTTON')trigger.addEventListener('click',e=>open(e.detail===0));
+  }
+  document.addEventListener('focusin',outside);
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&active){active.trigger.focus({preventScroll:true});close()}
+  });
+  desktop.addEventListener('change',close);
+  addEventListener('scroll',close,{passive:true});
+})();
 function subToggle(tid){
   const t=document.getElementById(tid);
   if(!t)return;
@@ -1552,15 +1752,35 @@ function subToggle(tid){
 subToggle('mm-catalog');
 subToggle('mm-contacts');
 
-/* наверх */
-const toTop=document.getElementById('to-top');
-addEventListener('scroll',()=>{
-  const s=scrollY>innerHeight*1.2;
-  if(s!==toTop.classList.contains('show'))toTop.classList.toggle('show',s);
-},{passive:true});
-toTop.addEventListener('click',()=>{
-  scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});
-});
+/* Видимость и заполнение Q зависят и от прокрутки, и от высоты окна. */
+(()=>{
+  const button=document.getElementById('to-top');
+  const ring=button.querySelector('.fx-q'),progress=ring.querySelector('.p');
+  const mobile=matchMedia('(max-width:860px),(hover:none)');
+  const product=!!document.querySelector('#store-grid,#pbar');
+  let pending=false;
+  function paint(){
+    pending=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const read=max>0?Math.max(0,Math.min(1,scrollY/max)):0;
+    const threshold=mobile.matches||product
+      ?Math.min(innerHeight*1.2,Math.max(160,max*.35))
+      :innerHeight*1.2;
+    button.classList.toggle('show',scrollY>threshold);
+    progress.setAttribute('stroke-dashoffset',(1000*(1-read)).toFixed(1));
+    ring.classList.toggle('full',read>.985);
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+  schedule();
+  button.addEventListener('click',()=>{
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+})();
 
 /* ============ fx: интерактив текстовых страниц (с 22 сентября 2026) ============
    Приёмы, стили внедряет сам скрипт, разметке нужны только атрибуты:
@@ -1569,7 +1789,7 @@ toTop.addEventListener('click',()=>{
       Импульс и деления обрезаны по контуру буквы (clipPath), вспышка хвоста это сама буква за пределами кольца (mask):
       ничего не выходит за букву и не заезжает внутрь кольца (замечание владельца 07.10.2026). До этого: кольцо и хвост
       рисовались отдельно (05.10.2026), ещё раньше простая крутящаяся дуга.
-   1. Кнопка «наверх» становится той же буквой Q: кольцо наливается золотом по мере чтения, в конце загорается хвост.
+   1. На больших экранах включаем общую кнопку Q из drops.html. На телефонах она включена на всём сайте.
    2. Параллакс: [data-par] едет внутри своей рамки. Контурные слова на фоне (data-ghost) убраны 05.10.2026 по решению владельца.
    3. [data-words] и .pull: ключевая фраза наливается по словам, пока проходит середину экрана. Одна на страницу.
    4. Строки .vow, .chan, .mp, .pillar: золотая линия дорисовывается слева направо при наведении (родня ссылкам подвала).
@@ -1580,13 +1800,8 @@ toTop.addEventListener('click',()=>{
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   const st=document.createElement('style');
   st.textContent=`
-.to-top{overflow:visible}
-/* кнопка «наверх»: контур Q из шрифта вокруг кнопки, кольцо наливается золотом по мере чтения, хвост загорается в конце */
-.fx-q{position:absolute;left:-6px;top:-4px;width:65px;height:66px;pointer-events:none;overflow:visible}
-.fx-q .g{fill:rgba(20,22,28,.1)}
-.fx-q .p{fill:none;stroke:#2c83f5;stroke-width:170;transition:stroke-dashoffset .15s linear}
-.fx-q .tl{fill:#2c83f5;opacity:0;transition:opacity .5s ease}
-.fx-q.full .tl{opacity:1}
+.to-top{overflow:visible;border:0}
+.to-top .fx-q{display:block}
 @media (hover:hover){
   .vow,.chan,.mp,.pillar{position:relative;transition:padding-left .45s cubic-bezier(.22,.61,.2,1)}
   .vow::before,.chan::before,.mp::before,.pillar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#b8863b;
@@ -1633,7 +1848,7 @@ toTop.addEventListener('click',()=>{
      центр (383,362), внешние полуоси 383×362, просвет 219×224, середина кольца 301×293. Хвост выходит из кольца под 47°.
      Импульс: три дуги одной головой, каждая длиннее и прозрачнее предыдущей, ход от хвоста по часовой; в начале цикла
      голова стоит на основании хвоста, и хвост вспыхивает. Длины в тысячных периметра (pathLength=1000). */
-  const QD='M536 697Q466 724 383 724Q274 724 186.5 677Q99 630 49.5 547.5Q0 465 0 362Q0 259 49.5 176.5Q99 94 186.5 47Q274 0 383 0Q492 0 579 47Q666 94 716 176.5Q766 259 766 362Q766 465 716 547Q704 567 690 585L804 816ZM602 362Q602 297 573.5 246Q545 195 495 166.5Q445 138 383 138Q321 138 271 166.5Q221 195 192.5 246Q164 297 164 362Q164 427 192.5 478Q221 529 271 557.5Q321 586 383 586Q445 586 495 557.5Q545 529 573.5 478Q602 427 602 362Z',QCX=383,QCY=362,QRX=301,QRY=293,QTAIL=47;
+  const QD=document.getElementById('fx-q-shape').getAttribute('d'),QCX=383,QCY=362,QRX=301,QRY=293,QTAIL=47;
   const qm=document.querySelector('svg.q-mark');
   let qAn=[],qV=0,qRaf=0,qY=scrollY;
   if(qm){
@@ -1654,18 +1869,6 @@ toTop.addEventListener('click',()=>{
       const spin=()=>{qRaf=0;const r=1+qV;qAn.forEach(a=>{a.playbackRate=r});qV*=.93;if(qV>.03)qRaf=requestAnimationFrame(spin);else{qV=0;qAn.forEach(a=>{a.playbackRate=1})}};
       addEventListener('scroll',()=>{const y=scrollY;qV=Math.min(7,qV+Math.abs(y-qY)/60);qY=y;if(!qRaf&&qAn.length)qRaf=requestAnimationFrame(spin)},{passive:true});
     }
-  }
-
-  /* ---- 1. Q вокруг кнопки «наверх» ---- */
-  const tt=document.getElementById('to-top');
-  let qP=null,qS=null;const LEN=1000;
-  if(tt){
-    const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
-    svg.setAttribute('class','fx-q');svg.setAttribute('viewBox','0 0 804 816');svg.setAttribute('aria-hidden','true');
-    svg.innerHTML='<defs><clipPath id="fxc"><path d="'+QD+'"/></clipPath><clipPath id="fxr"><ellipse cx="'+QCX+'" cy="'+QCY+'" rx="383" ry="362"/></clipPath><mask id="fxm"><rect width="804" height="816" fill="#fff"/><ellipse cx="'+QCX+'" cy="'+QCY+'" rx="386" ry="365" fill="#000"/></mask></defs>'+
-      '<path class="g" d="'+QD+'"/><g clip-path="url(#fxc)"><g clip-path="url(#fxr)"><ellipse class="p" cx="'+QCX+'" cy="'+QCY+'" rx="'+QRX+'" ry="'+QRY+'" pathLength="1000" transform="rotate(-90 '+QCX+' '+QCY+')" stroke-dasharray="1000" stroke-dashoffset="1000"/></g></g>'+
-      '<path class="tl" d="'+QD+'" mask="url(#fxm)"/>';
-    tt.appendChild(svg);qS=svg;qP=svg.querySelector('.p');
   }
 
   /* ---- 2. параллакс ---- */
@@ -1699,8 +1902,7 @@ toTop.addEventListener('click',()=>{
 
   let raf=0;
   function frame(){
-    raf=0;const vh=innerHeight,max=document.documentElement.scrollHeight-vh,pr=max>0?clamp(scrollY/max,0,1):0;
-    if(qP){qP.setAttribute('stroke-dashoffset',(LEN*(1-pr)).toFixed(1));qS.classList.toggle('full',pr>0.985)}
+    raf=0;const vh=innerHeight;
     const small=innerWidth<861;
     if(!RM.matches){
       for(const o of pars){if(!o.live)continue;const r=o.box.getBoundingClientRect();const k=clamp((r.top+r.height/2-vh/2)/(vh/2+r.height/2),-1,1);
@@ -1709,6 +1911,7 @@ toTop.addEventListener('click',()=>{
     for(const o of phrases){if(!o.live)continue;const r=o.el.getBoundingClientRect();const k=clamp((vh*.88-r.top)/(vh*.42),0,1),n=o.spans.length;
       o.spans.forEach((s,i)=>{s.style.opacity=(0.2+0.8*clamp(k*(n+3)-i,0,1)/1).toFixed(2)})}
     if(chNav){
+      const max=document.documentElement.scrollHeight-vh;
       chNav.classList.toggle('show',scrollY>vh*.6&&scrollY<max-vh*.35);
       let cur=chs[0];for(const c of chs){if(c.sec.getBoundingClientRect().top<=vh*.4)cur=c}
       chs.forEach(c=>c.b.setAttribute('aria-current',c===cur?'true':'false'));
