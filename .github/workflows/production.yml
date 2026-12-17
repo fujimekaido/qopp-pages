@@ -1,0 +1,116 @@
+name: QOPP production
+run-name: 'qopp.ru • ${{ inputs.operation }} • ${{ github.run_id }}'
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Start with check. Only publish and rollback write to qopp.ru."
+        type: choice
+        required: true
+        default: check
+        options:
+          - check
+          - publish
+          - check-rollback
+          - rollback
+          - self-test
+      files:
+        description: "Comma-separated paths for check/publish, e.g. buy.html,microsd.html"
+        type: string
+        required: false
+      restore_run:
+        description: "Original production run ID for check-rollback/rollback only"
+        type: string
+        required: false
+      confirmation:
+        description: "For writes only, use the code from the matching read-only check"
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qopp-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: >-
+      github.repository == 'fujimekaido/qopp-pages' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test release and recovery offline
+        run: python3 -B .github/scripts/test_production.py
+      - name: Verify the public domain and FTPS certificate without credentials
+        if: inputs.operation == 'self-test'
+        run: python3 -B .github/scripts/production.py preflight
+
+  production:
+    needs: test
+    if: inputs.operation != 'self-test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    environment:
+      name: qopp-production
+      url: https://qopp.ru/
+    env:
+      OPERATION: ${{ inputs.operation }}
+      FILES: ${{ inputs.files }}
+      RESTORE_RUN: ${{ inputs.restore_run }}
+      CONFIRMATION: ${{ inputs.confirmation }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate recovery ID
+        if: inputs.operation == 'check-rollback' || inputs.operation == 'rollback'
+        run: '[[ "$RESTORE_RUN" =~ ^[1-9][0-9]+$ ]]'
+      - name: Download encrypted snapshot for recovery
+        if: inputs.operation == 'check-rollback' || inputs.operation == 'rollback'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: qopp-before-${{ inputs.restore_run }}
+          path: ${{ runner.temp }}/restore
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.restore_run }}
+      - name: Check destination and compare selected files
+        id: plan
+        env:
+          PRODUCTION_FTPS_USER: ${{ secrets.PRODUCTION_FTPS_USER }}
+          PRODUCTION_FTPS_PASSWORD: ${{ secrets.PRODUCTION_FTPS_PASSWORD }}
+          PRODUCTION_BACKUP_KEY: ${{ secrets.PRODUCTION_BACKUP_KEY }}
+        run: python3 -B .github/scripts/production.py prepare
+      - name: Store encrypted backup before any changes
+        id: backup
+        if: steps.plan.outputs.changes == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qopp-before-${{ github.run_id }}
+          path: ${{ runner.temp }}/qopp-backup.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Recheck, publish and verify over FTPS and HTTPS
+        if: >-
+          steps.plan.outputs.changes == 'yes' &&
+          (inputs.operation == 'publish' || inputs.operation == 'rollback')
+        env:
+          BACKUP_ARTIFACT: ${{ steps.backup.outputs.artifact-id }}
+          PRODUCTION_FTPS_USER: ${{ secrets.PRODUCTION_FTPS_USER }}
+          PRODUCTION_FTPS_PASSWORD: ${{ secrets.PRODUCTION_FTPS_PASSWORD }}
+          PRODUCTION_BACKUP_KEY: ${{ secrets.PRODUCTION_BACKUP_KEY }}
+        run: |
+          test -n "$BACKUP_ARTIFACT"
+          python3 -B .github/scripts/production.py apply
