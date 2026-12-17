@@ -376,6 +376,9 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
   .c-hero{padding-top:64px}
   /* кнопки остаются на картинке, совсем компактные */
   .strip-acts{gap:5px;bottom:5%}
+  /* Оставляем маркировку карт выше кнопки «Купить». */
+  .strip#base .strip-link img{object-position:center calc(100% - max(0px, 72px - 7vw));background:#fff}
+  .strip#rush .strip-link img{object-position:center bottom}
   .pbtn{font-size:9px;padding:4px 10px;gap:4px;border-radius:4px}
   .pbtn svg{width:9px;height:8px}
 }
@@ -1143,7 +1146,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   <div class="strips">
 
     <!-- BASE (внутреннее имя модели Q80SD, на сайте не показываем) -->
-    <section class="strip reveal mimg" id="base" style="--mb:#d4d5d5">
+    <section class="strip reveal" id="base">
       <h2 class="sr">BASE: объёмы 32, 64 и 128 ГБ</h2>
       <span class="strip-link part">
         <picture><source media="(max-width:860px)" srcset="assets/m-microsd-base.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/m-microsd-base.jpg"><source srcset="assets/microsd-base.webp" type="image/webp"><img src="assets/microsd-base.jpg" alt="Карта microSD QOPP BASE 128 ГБ в лотке смартфона" width="2400" height="655" decoding="async"></picture>
@@ -1158,7 +1161,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     </section>
 
     <!-- RUSH -->
-    <section class="strip reveal mimg" id="rush" style="--mb:#d7d7d7">
+    <section class="strip reveal" id="rush">
       <h2 class="sr">RUSH: объёмы 32, 64, 128 и 256 ГБ</h2>
       <span class="strip-link part">
         <picture><source media="(max-width:860px)" srcset="assets/m-microsd-rush.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/m-microsd-rush.jpg"><source srcset="assets/microsd-rush.webp" type="image/webp"><img src="assets/microsd-rush.jpg" alt="Карта microSD QOPP RUSH 256 ГБ, A1 V30 U3, на крышке ноутбука" width="2400" height="655" loading="lazy" decoding="async"></picture>
@@ -1173,7 +1176,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     </section>
 
     <!-- RUSH+ -->
-    <section class="strip reveal mimg" id="rushplus" style="--mb:#e6e6e6">
+    <section class="strip reveal" id="rushplus">
       <h2 class="sr">RUSH+: объёмы 128, 256 и 512 ГБ</h2>
       <span class="strip-link part">
         <picture><source media="(max-width:860px)" srcset="assets/m-microsd-rushplus.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/m-microsd-rushplus.jpg"><source srcset="assets/microsd-rushplus.webp" type="image/webp"><img src="assets/microsd-rushplus.jpg" alt="Карта microSD QOPP RUSH+ 512 ГБ, A2 V30 U3, и адаптер SD" width="2400" height="655" loading="lazy" decoding="async"></picture>
