@@ -554,7 +554,8 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .shop-card small{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--muted)}
 .shop-ic{flex:none;width:76px;height:76px;display:block}
 .shop-ic.q{width:60px;height:60px;margin:8px;border-radius:50%;background:#14161c;display:grid;place-items:center;box-shadow:0 6px 14px rgba(20,22,28,.22)}
-.shop-ic.q img{width:24px;height:auto;display:block}
+/* В PNG центр видимого знака смещён на 5 px вправо и 1 px вверх при размере 126×170. */
+.shop-ic.q img{width:24px;height:auto;display:block;transform:translate(-4%,.6%)}
 @media (max-width:1040px){.shops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.shops{grid-template-columns:1fr;gap:10px}.shop-card{min-height:88px}.b-photo img{object-position:56% 46%}.ds-tint{-webkit-mask-position:56% 46%;mask-position:56% 46%}}
 </style>
