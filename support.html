@@ -1174,7 +1174,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <p class="kicker part">Поддержка</p>
     <h1 class="part">Поможем разобраться</h1>
     <p class="sub part">Поможем выбрать память и накопитель под ваше устройство, разобраться с установкой и оформить обращение по гарантии. <b>Пишите так, как удобно вам.</b></p>
-    <p class="s-status part" id="s-status" aria-live="polite">На связи по будням с 9:00 до 19:00 по Москве</p>
+    <p class="s-status part" id="s-status" aria-live="polite">На связи по будням с 11:00 до 19:00 по Москве</p>
     <form class="s-search part" id="s-search" action="faq.html" role="search">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="#8b9098" stroke-width="1.6"/><path d="m14 14 4.5 4.5" stroke="#8b9098" stroke-width="1.6" stroke-linecap="round"/></svg>
       <input id="s-q" type="search" placeholder="Сначала спросите: не видит диск, XMP, PS5, 4 ГБ, гарантия" autocomplete="off" aria-label="Поиск по вопросам и ответам">
@@ -1641,14 +1641,14 @@ if(coopForm){
 
 /* ============ поддержка ============ */
 {
-  /* рабочие часы: будни 9:00-19:00 по Москве (UTC+3), считаем от UTC, чтобы не зависеть от пояса посетителя */
+  /* рабочие часы: будни 11:00-19:00 по Москве (UTC+3), считаем от UTC, чтобы не зависеть от пояса посетителя */
   const st=document.getElementById('s-status');
   const now=new Date(Date.now()+3*3600e3), d=now.getUTCDay(), h=now.getUTCHours()+now.getUTCMinutes()/60;
-  const open=d>=1&&d<=5&&h>=9&&h<19;
-  if(open){st.classList.add('on');st.textContent='Сейчас на связи: будни с 9:00 до 19:00 по Москве'}
+  const open=d>=1&&d<=5&&h>=11&&h<19;
+  if(open){st.classList.add('on');st.textContent='Сейчас на связи: будни с 11:00 до 19:00 по Москве'}
   else{
-    const next=(d===5&&h>=19)||d===6?'в понедельник':(d===0?'в понедельник':(h<9?'сегодня':'завтра'));
-    st.textContent='Сейчас нерабочее время. Напишите, ответим '+next+' с 9:00 по Москве';
+    const next=(d===5&&h>=19)||d===6?'в понедельник':(d===0?'в понедельник':(h<11?'сегодня':'завтра'));
+    st.textContent='Сейчас нерабочее время. Напишите, ответим '+next+' с 11:00 по Москве';
   }
   /* поиск ведёт в вопросы и ответы с готовым запросом */
   document.getElementById('s-search').addEventListener('submit',e=>{
