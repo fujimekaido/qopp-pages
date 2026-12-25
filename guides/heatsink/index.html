@@ -755,6 +755,86 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 #cat-drop{max-height:calc(100dvh - 90px);overflow-y:auto}
 </style>
 <link rel="stylesheet" href="../../assets/qled/guides-01.css">
+<style>
+/* QLёD. Экранная версия печатной инструкции. */
+.ql-reader{max-width:1450px;padding-top:100px}
+.ql-tools{display:flex;align-items:center;gap:12px 28px;margin-bottom:20px}
+.ql-tools .ql-back{margin-right:auto}
+.ql-tools .ql-download{padding:13px 22px;gap:12px}
+.ql-tools .ql-download svg{width:18px;height:18px}
+.ql-paper{--edge:clamp(22px,3vw,48px);background:white;border-radius:20px;color:#19191b}
+.ql-cover{display:grid;grid-template-columns:1fr 1fr;gap:var(--edge);align-items:center;padding:clamp(32px,3.8vw,60px) var(--edge)}
+.ql-title{text-align:center}
+.ql-title img{width:clamp(62px,5vw,80px);margin:0 auto 24px}
+.ql-title h1{font-size:clamp(18px,1.56vw,25px);font-weight:550;letter-spacing:-.02em;line-height:1.26;max-width:24em;margin:auto;overflow-wrap:break-word}
+.ql-title h1 span{display:block}
+.ql-model{font-size:13px;letter-spacing:.045em;font-weight:550;margin-top:22px}
+.ql-model strong{display:block;font-size:clamp(30px,2.4vw,40px);font-weight:650;letter-spacing:-.015em;line-height:1.18}
+.ql-contents{padding-left:var(--edge);border-left:1px solid var(--hairline)}
+.ql-contents h2{font-size:clamp(17px,1.38vw,21px);font-weight:650;letter-spacing:.01em;margin-bottom:16px}
+.ql-contents ul{list-style:none;font-size:clamp(15px,1.2vw,18px);font-weight:500;line-height:1.5}
+.ql-contents li+li{margin-top:5px}
+.ql-contents li span{white-space:nowrap}
+.ql-directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:var(--edge) 0;border-block:1px solid var(--hairline)}
+.ql-directions>li{padding:0 clamp(20px,2vw,32px)}
+.ql-directions>li+li{border-left:1px dashed #c9cbd0}
+.ql-figure{aspect-ratio:1;margin-bottom:22px}
+.ql-copy{font-size:clamp(16px,1.13vw,18px);line-height:1.55;overflow-wrap:break-word}
+.ql-copy p+p,.ql-copy ul{margin-top:1em}
+.ql-copy ul{padding-left:1.25em;list-style:disc}
+.ql-copy li+li{margin-top:1em}
+.ql-caution{display:flex;align-items:center;gap:14px;font-weight:600;line-height:1.36}
+.ql-caution img{width:clamp(44px,4vw,62px);flex:none}
+.ql-last{text-align:center;padding:var(--edge)}
+.ql-contact{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,80px)}
+.ql-contact>div{max-width:23em;font-size:clamp(17px,1.45vw,22px);line-height:1.4;text-wrap:balance}
+.ql-contact p+p:before{content:"";display:block;width:6em;border-top:1px solid;margin:16px auto}
+.ql-contact a:hover{text-decoration:underline;text-underline-offset:.18em}
+.ql-contact img{width:clamp(168px,14vw,212px)}
+.ql-thanks{margin-top:clamp(28px,3vw,52px);font-size:clamp(15px,1.25vw,19px);font-weight:550}
+.ql-thanks img{width:50px;margin:12px auto 0}
+@media(max-width:1000px){
+  .ql-directions{grid-template-columns:1fr;padding:0 var(--edge)}
+  .ql-directions>li{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:start;gap:var(--edge);padding:var(--edge) 0}
+  .ql-directions>li+li{border-left:0;border-top:1px dashed #c9cbd0}
+  .ql-figure{margin-bottom:0}
+}
+@media(max-width:860px){
+  .ql-reader{padding-top:76px}
+  .ql-tools{gap:8px 18px;margin-bottom:14px}
+  .ql-cover{grid-template-columns:minmax(0,1fr);padding-block:30px}
+  .ql-contents{width:100%;max-width:540px;margin:auto;padding:24px 0 0;border:0;border-top:1px solid var(--hairline)}
+  .ql-contents h2{text-align:center}
+  .ql-title h1{font-size:clamp(17px,3.3vw,22px)}
+}
+@media(max-width:660px){
+  .ql-paper{--edge:clamp(16px,4.7vw,24px);border-radius:16px}
+  .ql-tools{flex-wrap:wrap}
+  .ql-tools .ql-text,.ql-tools .ql-back,.ql-tools .ql-download{font-size:14px;gap:7px}
+  .ql-tools .ql-download{padding:12px 15px}
+  .ql-title img{margin-bottom:18px}
+  .ql-title h1{font-size:clamp(15px,4.2vw,20px)}
+  .ql-model{margin-top:16px}
+  .ql-directions>li{display:block;padding:28px 0}
+  .ql-figure{max-width:380px;margin:0 auto 20px}
+  .ql-last{padding-block:30px}
+  .ql-contact{flex-direction:column;gap:12px}
+  .ql-thanks{margin-top:20px}
+}
+@media(max-width:540px){
+  .ql-tools .ql-download{width:100%;justify-content:center}
+}
+@media print{
+  nav,.env,.ql-tools,.site-footer,.skip,.menu-mobile,#cookie{display:none!important}
+  body{background:white}
+  .ql-reader{padding:0}
+  .ql-cover,.ql-directions>li,.ql-last{break-inside:avoid}
+  .ql-paper{--edge:12pt}
+  .ql-copy,.ql-contents ul{font-size:10pt}
+  .ql-directions>li{display:grid;grid-template-columns:32% 1fr}
+  .ql-directions{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -844,55 +924,76 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   <a class="mi active" href="../../guides/">Документация</a>
 </div>
 
-<main id="main" class="ql ql-doc" tabindex="-1">
-  <a class="ql-back" href="../../guides/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Вся документация</a>
-  <header class="ql-lead">
-    <div>
-      <p class="ql-label">Документация</p>
-      <h1>Радиатор QLёD</h1>
-      <p class="ql-dim">Для SSD M.2 2280</p>
-      <a class="ql-text" href="../../heatsink.html">К товару <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    </div>
-    <a class="ql-device" href="../../heatsink.html" aria-label="Перейти к характеристикам радиатора QLёD"><img src="../../assets/qled/top-01.webp" width="1774" height="887" alt="Чёрный алюминиевый радиатор QOPP QLёD"></a>
-  </header>
-  <section class="ql-file" aria-label="Документы">
-    <a href="../../assets/qled/qled-20261225.pdf" target="_blank" rel="noopener" class="ql-read">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6m-6 4h6"/></svg> <span><strong>Инструкция по сборке</strong><small>PDF · 3 страницы · 719 КБ</small></span>
-    </a>
+<main id="main" class="ql ql-reader" tabindex="-1">
+  <div class="ql-tools">
+    <a class="ql-back" href="../../guides/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg> Вся документация</a>
+    <a class="ql-text" href="../../heatsink.html">К товару <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a href="../../assets/qled/qled-20261225.pdf" class="ql-download" download="QOPP-QLED-M2-2280.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Скачать PDF</a>
-  </section>
-  <section class="ql-build" aria-labelledby="ql-install">
-    <h2 id="ql-install">Как установить радиатор</h2>
-    <p class="ql-warning"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 1 21h22L12 3ZM12 10v4m0 3v.2"/></svg> <strong>Перед установкой отключите компьютер от электропитания.</strong></p>
-    <details class="ql-set"><summary>Что входит в комплект</summary>
-      <ul>
-        <li>Радиатор и металлическая подложка</li>
-        <li>Две термопрокладки по 0,5 мм и одна толщиной 1 мм</li>
-        <li>Мини-отвёртка и пять крепёжных винтов</li>
-        <li>Винт CM M2×2×5 для крепления SSD к материнской плате</li>
-        <li>Инструкция</li>
-      </ul>
-    </details>
-    <ol class="ql-steps">
-      <li><img src="../../assets/qled/step-1-v2.webp" width="790" height="790" alt="Снятие плёнки и укладка термопрокладки на подложку">
-        <h3>Выберите термопрокладки</h3>
-        <p>Проверьте, где расположены чипы на SSD. Снимите защитные плёнки с двух выбранных прокладок.</p>
-        <p><b>Чипы с одной стороны.</b> Наклейте прокладку 0,5 мм на лицевую сторону SSD, а прокладку 1 мм на внутреннюю сторону металлической подложки.</p>
-        <p><b>Чипы с обеих сторон.</b> Используйте две прокладки по 0,5 мм. Одну наклейте на лицевую сторону SSD, вторую на внутреннюю сторону подложки.</p>
+  </div>
+  <article class="ql-paper" aria-labelledby="guide-title">
+    <header class="ql-cover">
+      <div class="ql-title">
+        <img src="../../assets/qled/manual-brand.webp" width="345" height="405" alt="QOPP">
+        <h1 id="guide-title">
+            <span>ИНСТРУКЦИЯ</span>
+            <span>ПО СБОРКЕ РАДИАТОРА ОХЛАЖДЕНИЯ</span>
+            <span>ДЛЯ SSD-НАКОПИТЕЛЕЙ</span>
+            <span>ФОРМ-ФАКТОРА M.2 2280</span>
+        </h1>
+        <p class="ql-model">МОДЕЛЬ: <strong>QLёD</strong></p>
+      </div>
+      <section class="ql-contents" aria-labelledby="guide-kit">
+        <h2 id="guide-kit">КОМПЛЕКТАЦИЯ:</h2>
+        <ul role="list">
+            <li>Радиатор <span>— 1 шт.</span></li>
+            <li>Металлическая подложка <span>— 1 шт.</span></li>
+            <li>Термопрокладки тонкие (0,5 мм) <span>— 2 шт.</span></li>
+            <li>Термопрокладка толстая (1 мм) <span>— 1 шт.</span></li>
+            <li>Мини-отвёртка <span>— 1 шт.</span></li>
+            <li>Винты крепления <span>— 5 шт.</span></li>
+            <li>Винт для крепления SSD-накопителя к материнской плате (CM M2x2x5) <span>— 1 шт.</span></li>
+            <li>Инструкция <span>— 1 шт.</span></li>
+        </ul>
+      </section>
+    </header>
+    <ol class="ql-directions" role="list" aria-label="Сборка радиатора">
+      <li>
+        <img class="ql-figure" src="../../assets/qled/manual-1.webp" width="860" height="860" alt="Шаг 1. Снятие защитной плёнки и укладка термопрокладки на подложку">
+        <div class="ql-copy">
+          <p class="ql-caution"><img src="../../assets/qled/manual-alert.webp" width="201" height="175" alt="Внимание"> <span>Перед установкой комплекта обязательно отключите компьютер от электропитания.</span></p>
+          <p>Снимите защитные плёнки с двух термопрокладок (ТП).</p>
+          <ul>
+            <li>Используйте тонкую и толстую ТП, если чипы расположены с одной стороны платы SSD-накопителя. Приклейте тонкую ТП на лицевую сторону SSD-накопителя и толстую ТП на внутреннюю сторону металлической подложки радиатора.</li>
+            <li>Используйте две тонкие ТП, если чипы расположены с обеих сторон SSD-накопителя. Приклейте тонкую ТП на лицевую сторону SSD-накопителя и вторую тонкую ТП на внутреннюю сторону металлической подложки радиатора.</li>
+          </ul>
+        </div>
       </li>
-      <li><img src="../../assets/qled/step-2.webp" width="790" height="790" alt="Порядок слоёв от подложки до радиатора">
-        <h3>Соберите радиатор</h3>
-        <p>Положите SSD на подложку с термопрокладкой. Накройте накопитель радиатором так, чтобы вторая термопрокладка оказалась между ними.</p>
-        <p>Совместите полукруглые вырезы на радиаторе, SSD и подложке. Проверьте, что пазы для винтов по бокам совпали. Слегка прижмите детали без усилия.</p>
+      <li>
+        <img class="ql-figure" src="../../assets/qled/manual-2.webp" width="860" height="860" alt="Шаг 2. Снизу вверх — подложка, ТП, SSD-накопитель, ТП и радиатор">
+        <div class="ql-copy">
+          <p>Расположите SSD-накопитель между радиатором и металлической подложкой в таком порядке: подложка, ТП, SSD-накопитель, ТП, радиатор; таким образом, чтобы полукруглые вырезы на радиаторе, SSD-накопителе и подложке совпали, а также совпали пазы для винтов крепления по бокам.</p>
+          <p>Прижмите без применения силы.</p>
+        </div>
       </li>
-      <li><img src="../../assets/qled/step-3.webp" width="790" height="790" alt="Крепление радиатора боковыми винтами с помощью мини-отвёртки">
-        <h3>Закрепите SSD</h3>
-        <p>Сначала наживите все боковые винты. Затем поочерёдно затяните их крест-накрест мини-отвёрткой из комплекта.</p>
-        <p>Установите SSD с радиатором на материнскую плату и закрепите винтом CM M2×2×5 из комплекта.</p>
+      <li>
+        <img class="ql-figure" src="../../assets/qled/manual-3.webp" width="860" height="860" alt="Шаг 3. Крепление радиатора боковыми винтами">
+        <div class="ql-copy">
+          <p>Сначала наживите все боковые винты. Затем поочерёдно затяните их крест-накрест мини-отвёрткой из комплекта.</p>
+          <p>Установите собранный комплект на материнскую плату и зафиксируйте с помощью винта CM M2x2x5 из комплекта.</p>
+        </div>
       </li>
     </ol>
-  </section>
-  <p class="ql-help">На радиатор действует бессрочная гарантия. <a href="../../support.html">Написать в поддержку <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></p>
+    <div class="ql-last">
+      <div class="ql-contact">
+        <div>
+          <p>На данный товар распространяется бессрочная гарантия.</p>
+          <p><a href="https://stqr.ru/-/QOPP-SUPPORT">Отсканируйте QR-код, чтобы связаться с поддержкой QOPP.</a></p>
+        </div>
+        <a href="https://stqr.ru/-/QOPP-SUPPORT" aria-label="Связаться с поддержкой QOPP"><img src="../../assets/qled/manual-support.webp" width="616" height="630" alt="QR-код поддержки QOPP"></a>
+      </div>
+      <p class="ql-thanks">БЛАГОДАРИМ ВАС ЗА ДОВЕРИЕ!<img src="../../assets/qled/manual-sign.webp" width="285" height="345" alt=""></p>
+    </div>
+  </article>
 </main>
 <footer id="footer" class="site-footer">
   <div class="foot-grid">
