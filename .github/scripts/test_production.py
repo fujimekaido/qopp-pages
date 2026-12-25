@@ -218,7 +218,10 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.ftp.writes, [])
 
     def test_qled_documentation_release(self):
-        names = ["guides/index.html", "guides/heatsink/index.html", "assets/qled/qled-20261224.pdf"]
+        names = ["guides/index.html", "guides/heatsink/index.html",
+                 "assets/qled/qled-20261225.pdf", "assets/qled/step-1-v2.webp"]
+        # Backups made before this update still need to validate.
+        self.assertEqual(prod.paths("assets/qled/qled-20261224.pdf"), ["assets/qled/qled-20261224.pdf"])
         for bad in ("guides/other/index.html", "guides/heatsink/other.html",
                     "assets/qled/other.pdf", "assets/qled/qled-20261224.php.pdf"):
             with self.subTest(path=bad), self.assertRaises(ValueError):
