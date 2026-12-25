@@ -173,6 +173,50 @@ class ReleaseTests(unittest.TestCase):
             self.invoke("check")
         self.assertEqual(self.ftp.writes, [])
 
+    def test_retry_uses_fresh_buffers_and_rechecks_target(self):
+        original_listing = self.ftp.nlst
+        original_download = self.ftp.retrbinary
+        original_upload = self.ftp.storbinary
+        pending = {"root", "list", "read", "upload"}
+
+        def list_once(directory):
+            key = "root" if directory == "." else "list"
+            if key in pending:
+                pending.remove(key)
+                raise TimeoutError
+            return original_listing(directory)
+
+        def read_once(command, write, blocksize):
+            if command == "RETR buy.html" and "read" in pending:
+                pending.remove("read")
+                write(b"partial")
+                raise TimeoutError
+            original_download(command, write, blocksize)
+
+        def upload_once(command, stream, blocksize):
+            if "upload" in pending:
+                pending.remove("upload")
+                self.ftp.files[command[5:]] = stream.read(2)
+                raise TimeoutError
+            original_upload(command, stream, blocksize)
+
+        with patch.multiple(self.ftp, nlst=list_once, retrbinary=read_once, storbinary=upload_once):
+            with prod.connect() as remote:
+                self.assertEqual(remote.listed("assets"), set())
+                self.assertEqual(remote.read("buy.html"), b"original")
+                remote.replace("buy.html", b"complete", b"original")
+        self.assertEqual(pending, set())
+        self.assertEqual(self.ftp.files["buy.html"], b"complete")
+        self.assertEqual(self.ftp.writes.count("buy.html"), 1)
+
+    def test_retry_refuses_a_changed_root(self):
+        with prod.connect() as remote:
+            self.ftp.files[".qopp-staging-target"] = b"wrong"
+            with patch.object(self.ftp, "storbinary", side_effect=TimeoutError):
+                with self.assertRaisesRegex(ValueError, "Unexpected FTP root"):
+                    remote.replace("buy.html", b"new", b"original")
+        self.assertEqual(self.ftp.writes, [])
+
     def test_qled_documentation_release(self):
         names = ["guides/index.html", "guides/heatsink/index.html", "assets/qled/qled-20261224.pdf"]
         for bad in ("guides/other/index.html", "guides/heatsink/other.html",

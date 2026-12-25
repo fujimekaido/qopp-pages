@@ -11,7 +11,7 @@ import sys
 import time
 import zipfile
 from contextlib import contextmanager
-from ftplib import FTP_TLS, error_perm
+from ftplib import FTP_TLS, error_perm, error_temp
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -49,19 +49,42 @@ def public_file(name):
         return resp.read()
 
 
+_TRANSIENT = (TimeoutError, ConnectionError, EOFError, error_temp)
+
+
 class Remote:
-    def __init__(self, ftp):
+    def __init__(self, ftp, reconnect=None):
         self.ftp = ftp
+        self.reconnect = reconnect
+
+    def transfer(self, operation):
+        # Only for reads and a private, uniquely named temporary upload.
+        # Never replay a final rename, delete, or directory creation.
+        for attempt in range(4):
+            try:
+                return operation(self.ftp)
+            except _TRANSIENT:
+                if self.reconnect is None or attempt == 3:
+                    raise
+                print("FTPS transfer interrupted. Revalidating destination.", flush=True)
+                self.ftp.close()
+                self.ftp = None
+                time.sleep(2 ** attempt)
+                self.ftp = self.reconnect()
 
     def listed(self, directory):
-        return {s.rstrip("/").rsplit("/", 1)[-1] for s in self.ftp.nlst(directory)}
+        return {s.rstrip("/").rsplit("/", 1)[-1] for s in self.transfer(lambda ftp: ftp.nlst(directory))}
 
     def read(self, name):
-        data = io.BytesIO()
+        def download(ftp):
+            data = io.BytesIO()
+            ftp.retrbinary("RETR " + name, data.write, blocksize=131072)
+            return data.getvalue()
+
         try:
-            self.ftp.retrbinary("RETR " + name, data.write, blocksize=131072)
+            return self.transfer(download)
         except error_perm as exc:
-            if not str(exc).startswith("550"):
+            if self.ftp is None or not str(exc).startswith("550"):
                 raise
             # 550 also means permission denied. Confirm absence before treating as new.
             directory = "."
@@ -70,7 +93,6 @@ class Remote:
                     return None
                 directory = part if directory == "." else directory + "/" + part
             raise
-        return data.getvalue()
 
     def replace(self, name, data, expected):
         validate_path(name)
@@ -85,25 +107,25 @@ class Remote:
                     self.ftp.mkd(parent.as_posix())
             tmp = Path(name).with_name(".qopp-" + secrets.token_hex(12) + ".upload").as_posix()
             try:
-                self.ftp.storbinary("STOR " + tmp, io.BytesIO(data), blocksize=131072)
+                self.transfer(lambda ftp: ftp.storbinary("STOR " + tmp, io.BytesIO(data), blocksize=131072))
                 require(self.read(tmp) == data, f"Temporary file verification failed: {name}")
                 require(self.read(name) == expected, f"Concurrent edit: {name}")
                 self.ftp.rename(tmp, name)
             except Exception:
                 try:
-                    self.ftp.delete(tmp)
+                    if self.ftp is not None:
+                        self.ftp.delete(tmp)
                 except Exception:
                     pass
                 raise
         require(self.read(name) == data, f"FTPS verification failed: {name}")
 
 
-@contextmanager
-def connect():
+def _open_verified():
     login = os.environ.get("PRODUCTION_FTPS_USER", "")
     password = os.environ.get("PRODUCTION_FTPS_PASSWORD", "")
     require(login.endswith("_qopp_prod") and password, "Configure the dedicated production FTPS account")
-    ftp = FTP_TLS(context=ssl.create_default_context(), timeout=45)
+    ftp = FTP_TLS(context=ssl.create_default_context(), timeout=25)
     try:
         ftp.connect(SERVER, 21)
         ftp.auth()
@@ -117,9 +139,31 @@ def connect():
         # No writes to create a marker. Confirm the FTP root matches the live domain.
         for anchor in ("robots.txt", "index.html"):
             require(remote.read(anchor) == public_file(anchor), f"Wrong target or stale HTTPS: {anchor}")
+        return ftp
+    except BaseException:
+        ftp.close()
+        raise
+
+
+def _connect_verified():
+    for attempt in range(4):
+        try:
+            return _open_verified()
+        except _TRANSIENT:
+            if attempt == 3:
+                raise
+            print("Transient error checking FTPS destination. Retrying.", flush=True)
+            time.sleep(2 ** attempt)
+
+
+@contextmanager
+def connect():
+    remote = Remote(_connect_verified(), reconnect=_connect_verified)
+    try:
         yield remote
     finally:
-        ftp.close()
+        if remote.ftp is not None:
+            remote.ftp.close()
 
 
 def crypt(action, run, data):
@@ -217,7 +261,7 @@ def apply_changes(remote, changes, reconnect=connect, verify=verify_public):
             remote.replace(name, new, old)
             if new is not None:
                 verify(name, new)
-            print("Verified:", name)
+            print("Verified:", name, flush=True)
     except Exception:
         failed = []
         with reconnect() as recovery:
@@ -228,7 +272,7 @@ def apply_changes(remote, changes, reconnect=connect, verify=verify_public):
                     if current != old:
                         require(current == new, f"Concurrent edit: {name}")
                         recovery.replace(name, old, new)
-                        print("Restored:", name)
+                        print("Restored:", name, flush=True)
                 except Exception:
                     failed.append(name)
         if failed:
