@@ -10,6 +10,7 @@ from pathlib import Path
 _EXACT = {
     "apple-touch-icon.png", "favicon-32.png", "favicon.ico", "icon-192.png",
     "robots.txt", "sitemap.xml", "sw.js", "assets/fonts/LICENSE.txt",
+    "guides/index.html", "guides/heatsink/index.html", "assets/qled/qled-20261224.pdf",
 }
 _ASSETS = {"jpg", "jpeg", "webp", "png", "mp4", "woff2", "svg", "ico", "css", "js"}
 _WORD = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]*")

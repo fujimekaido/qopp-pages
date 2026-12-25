@@ -1028,6 +1028,11 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
 })();
 </script>
+<style>
+@media(min-width:861px) and (max-width:1180px){nav .menu-pill .mi{padding-inline:clamp(10px,1.3vw,16px)}}
+@media(min-width:861px) and (max-width:1000px){nav .nav-crumbs{display:none}}
+#cat-drop{max-height:calc(100dvh - 90px);overflow-y:auto}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -1042,6 +1047,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="mi" href="warranty.html">Гарантия</a>
     <button class="mi" type="button" id="mi-contacts" aria-controls="contact-drop" aria-expanded="false">Контакты</button>
     <a class="mi" href="about.html">О компании</a>
+    <a class="mi" href="guides/">Документация</a>
   </div>
   <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="m-menu">
     <span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span>
@@ -1059,6 +1065,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   <a class="cd-item" href="microsd.html">Карты памяти</a>
   <a class="cd-item" href="usb.html">Флеш-накопители</a>
   <a class="cd-item" href="qbook-product.html">Ноутбуки</a>
+  <a class="cd-item" href="catalog.html?category=accessories">Аксессуары</a>
 </div>
 <div class="cat-drop" id="contact-drop" aria-label="Контакты">
   <a class="cd-item" href="support.html">Поддержка</a>
@@ -1102,6 +1109,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="mm-si" href="microsd.html">Карты памяти</a>
     <a class="mm-si" href="usb.html">Флеш-накопители</a>
     <a class="mm-si" href="qbook-product.html">Ноутбуки</a>
+    <a class="mm-si" href="catalog.html?category=accessories">Аксессуары</a>
   </div>
   <a class="mi" href="warranty.html">Гарантия</a>
   <button class="mi mm-toggle" id="mm-contacts" type="button" aria-expanded="false" aria-controls="mm-contacts-sub">Контакты<svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1111,6 +1119,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="mm-si" href="faq.html">Вопросы и ответы</a>
   </div>
   <a class="mi" href="about.html">О компании</a>
+  <a class="mi" href="guides/">Документация</a>
 </div>
 
 <header class="a-hero reveal">
@@ -1165,11 +1174,13 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <a class="fl" href="microsd.html">Карты памяти</a>
       <a class="fl" href="usb.html">Флеш-накопители</a>
       <a class="fl" href="qbook-product.html">Ноутбуки</a>
+      <a class="fl" href="catalog.html?category=accessories">Аксессуары</a>
     </div>
     <div class="foot-col">
       <h3>Покупателю</h3>
       <a class="fl" href="warranty.html">Гарантия</a>
       <a class="fl" href="support.html">Поддержка</a>
+      <a class="fl" href="guides/">Документация</a>
       <a class="fl" href="buy.html">Где купить</a>
       <a class="fl" href="partners.html">Сотрудничество</a>
       <a class="fl" href="about.html">О компании</a>

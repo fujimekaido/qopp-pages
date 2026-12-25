@@ -173,6 +173,20 @@ class ReleaseTests(unittest.TestCase):
             self.invoke("check")
         self.assertEqual(self.ftp.writes, [])
 
+    def test_qled_documentation_release(self):
+        names = ["guides/index.html", "guides/heatsink/index.html", "assets/qled/qled-20261224.pdf"]
+        for bad in ("guides/other/index.html", "guides/heatsink/other.html",
+                    "assets/qled/other.pdf", "assets/qled/qled-20261224.php.pdf"):
+            with self.subTest(path=bad), self.assertRaises(ValueError):
+                prod.paths(bad)
+        self.env["FILES"] = ",".join(names)
+        code = self.check()
+        self.assertEqual(self.ftp.writes, [])
+        self.invoke("publish", confirmation=code)
+        self.invoke("publish", "apply", code)
+        for name in names:
+            self.assertEqual(self.ftp.files[name], Path(name).read_bytes())
+
     def test_file_selection_and_hosting_conversion(self):
         for bad in ("", "/buy.html", "../buy.html", "buy.html,buy.html", "send.php",
                     ".htaccess", "wa/index.html", "assets/../file.js", "assets/a.php.jpg",
